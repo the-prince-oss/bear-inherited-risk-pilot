@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package and test dependencies
+        run: python -m pip install -e ".[dev]"
+
+      - name: Run unit tests
+        run: pytest -q
+
+      - name: Smoke test offline analyze and SBOM export
+        run: |
+          bear-pilot analyze --snapshot data/snapshot.json --out-dir /tmp/bear-reports
+          bear-pilot sbom --snapshot data/snapshot.json --out-dir /tmp/bear-sboms
+          test -s /tmp/bear-reports/results.json
+          test -s /tmp/bear-reports/report.md
+          ls /tmp/bear-sboms/*.cdx.json | head -n 1

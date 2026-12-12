@@ -1,0 +1,94 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "pkg:pypi/asgiref@3.13.0",
+      "name": "asgiref",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/django/asgiref"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "4.5"
+        }
+      ],
+      "purl": "pkg:pypi/asgiref@3.13.0",
+      "type": "library",
+      "version": "3.13.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/sqlparse@0.6.1",
+      "name": "sqlparse",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/andialbrecht/sqlparse"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "5.3"
+        }
+      ],
+      "purl": "pkg:pypi/sqlparse@0.6.1",
+      "type": "library",
+      "version": "0.6.1"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/asgiref@3.13.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/asgiref@3.13.0",
+        "pkg:pypi/sqlparse@0.6.1"
+      ],
+      "ref": "pkg:pypi/django@6.1.4"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/sqlparse@0.6.1"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "pkg:pypi/django@6.1.4",
+      "name": "django",
+      "purl": "pkg:pypi/django@6.1.4",
+      "type": "library",
+      "version": "6.1.4"
+    },
+    "timestamp": "2026-12-12T20:09:16Z",
+    "tools": {
+      "components": [
+        {
+          "name": "bear-inherited-risk-pilot",
+          "type": "application",
+          "version": "0.1.0"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:b825066d-c9de-552e-b70d-b7d6f7163ae6",
+  "specVersion": "1.5",
+  "version": 1
+}

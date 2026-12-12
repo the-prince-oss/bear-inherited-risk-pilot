@@ -1,0 +1,14 @@
+{
+  "pypi": ["requests", "flask", "django", "fastapi", "pandas", "sqlalchemy", "celery", "boto3"],
+  "npm": ["express", "webpack", "eslint", "jest", "axios", "mocha", "next", "vite"],
+  "go": [
+    "github.com/spf13/cobra",
+    "github.com/gin-gonic/gin",
+    "github.com/prometheus/client_golang",
+    "github.com/stretchr/testify",
+    "github.com/gorilla/mux",
+    "github.com/sirupsen/logrus",
+    "google.golang.org/grpc",
+    "github.com/spf13/viper"
+  ]
+}

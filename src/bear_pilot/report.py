@@ -1,0 +1,118 @@
+"""Render analysis results as Markdown. Numbers only; interpretation lives in the README."""
+
+from __future__ import annotations
+
+from typing import Any
+
+
+def _pct(x: float | None) -> str:
+    return "n/a" if x is None else f"{x * 100:.1f}%"
+
+
+def _table(headers: list[str], rows: list[list[Any]]) -> str:
+    lines = ["| " + " | ".join(headers) + " |", "|" + "|".join("---" for _ in headers) + "|"]
+    lines += ["| " + " | ".join(str(c) for c in r) + " |" for r in rows]
+    return "\n".join(lines)
+
+
+def render(results: dict[str, Any]) -> str:
+    p = results["parameters"]
+    out = [
+        "# Inherited supply-chain risk pilot: results",
+        "",
+        f"Snapshot collected: `{results['collected_at']}`. Weak = Scorecard aggregate < {p['weak_below']}; "
+        f"strong root = Scorecard aggregate >= {p['strong_from']}. Unknowns are never counted as weak or healthy.",
+        "",
+        "## Coverage (what could be scored)",
+        "",
+    ]
+    cov = results["coverage"]
+    out.append(
+        _table(
+            ["ecosystem", "package versions", "scored", "no GitHub repo", "no Scorecard", "fetch error", "scored share"],
+            [
+                [s, c["package_versions"], c.get("scored", 0), c.get("no_github_repo", 0), c.get("no_scorecard", 0), c.get("fetch_error", 0), _pct(c["scored_share"])]
+                for s, c in cov.items()
+            ],
+        )
+    )
+
+    out += ["", "## Q1. Which Scorecard checks fail most, and are they fixable with one PR?", ""]
+    for system, data in results["q1_failing_checks"].items():
+        share = data["failure_share_by_kind"]
+        out += [
+            f"### {system} ({data['scored_repos']} scored repositories)",
+            "",
+            "Share of all failing check results: "
+            + ", ".join(f"{k} {_pct(v)}" for k, v in share.items()),
+            "",
+            _table(
+                ["check", "kind", "failing repos", "evaluated", "fail rate"],
+                [[r["check"], r["kind"], r["failing_repos"], r["evaluated_repos"], _pct(r["fail_rate"])] for r in data["checks"][:8]],
+            ),
+            "",
+        ]
+
+    out += ["## Q2. Do well-scored roots inherit weak dependencies?", ""]
+    summary = results["q2_inheritance"]["summary"]
+    out.append(
+        _table(
+            ["group", "roots", "inherit >=1 weak dep", "only via transitive", "median weak share (of scored deps)", "weak deps with no OSV advisory"],
+            [
+                [
+                    name,
+                    s["roots_with_dependencies"],
+                    s["inherit_weak"],
+                    s["inherit_weak_only_via_transitive"],
+                    _pct(s["median_weak_share_of_known"]),
+                    f"{s['weak_without_any_advisory']}/{s['weak_dependency_versions']} ({_pct(s['weak_without_any_advisory_share'])})",
+                ]
+                for name, s in summary.items()
+            ],
+        )
+    )
+    out += ["", "Per root:", ""]
+    out.append(
+        _table(
+            ["root", "root score", "deps", "direct", "transitive", "unknown", "weak direct", "weak transitive", "with advisory"],
+            [
+                [
+                    r["root"],
+                    "unknown" if r["root_score"] is None else r["root_score"],
+                    r["dependencies"],
+                    r["direct"],
+                    r["transitive"],
+                    r["unknown"],
+                    r["weak_direct"],
+                    r["weak_transitive"],
+                    r["with_advisory"],
+                ]
+                for r in results["q2_inheritance"]["per_root"]
+            ],
+        )
+    )
+
+    q3 = results["q3_shared_weak"]
+    out += ["", "## Q3. Shared weak dependencies (largest blast radius)", "", f"{q3['weak_package_versions']} weak package versions in total.", ""]
+    out.append(
+        _table(
+            ["package version", "score", "OSV advisories", "roots affected", "ecosystems"],
+            [[r["package"], r["score"], r["advisories"], r["roots"], ", ".join(r["systems"])] for r in q3["top_package_versions"]],
+        )
+    )
+    out += ["", "By source repository:", ""]
+    out.append(
+        _table(
+            ["repository", "score", "package versions", "roots affected", "ecosystems"],
+            [[r["repo"], r["score"], r["package_versions"], r["roots"], ", ".join(r["systems"])] for r in q3["top_repositories"]],
+        )
+    )
+    if q3["cross_ecosystem_repositories"]:
+        out += ["", "Weak repositories reached from more than one ecosystem:", ""]
+        out.append(
+            _table(
+                ["repository", "score", "roots affected", "ecosystems"],
+                [[r["repo"], r["score"], r["roots"], ", ".join(r["systems"])] for r in q3["cross_ecosystem_repositories"]],
+            )
+        )
+    return "\n".join(out) + "\n"

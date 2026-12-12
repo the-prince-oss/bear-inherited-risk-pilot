@@ -1,0 +1,2132 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "pkg:npm/accepts@2.0.0",
+      "name": "accepts",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/jshttp/accepts"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "6.7"
+        }
+      ],
+      "purl": "pkg:npm/accepts@2.0.0",
+      "type": "library",
+      "version": "2.0.0"
+    },
+    {
+      "bom-ref": "pkg:npm/async-function@1.0.0",
+      "name": "async-function",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "5"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/ljharb/async-function"
+        },
+        {
+          "name": "openssf:scorecard-unknown",
+          "value": "no_scorecard"
+        }
+      ],
+      "purl": "pkg:npm/async-function@1.0.0",
+      "type": "library",
+      "version": "1.0.0"
+    },
+    {
+      "bom-ref": "pkg:npm/async-generator-function@1.0.0",
+      "name": "async-generator-function",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "5"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/ljharb/async-generator-function"
+        },
+        {
+          "name": "openssf:scorecard-unknown",
+          "value": "no_scorecard"
+        }
+      ],
+      "purl": "pkg:npm/async-generator-function@1.0.0",
+      "type": "library",
+      "version": "1.0.0"
+    },
+    {
+      "bom-ref": "pkg:npm/body-parser@2.4.0",
+      "name": "body-parser",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/expressjs/body-parser"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "7.9"
+        }
+      ],
+      "purl": "pkg:npm/body-parser@2.4.0",
+      "type": "library",
+      "version": "2.4.0"
+    },
+    {
+      "bom-ref": "pkg:npm/bytes@3.1.2",
+      "name": "bytes",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/visionmedia/bytes.js"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "2.8"
+        }
+      ],
+      "purl": "pkg:npm/bytes@3.1.2",
+      "type": "library",
+      "version": "3.1.2"
+    },
+    {
+      "bom-ref": "pkg:npm/call-bind-apply-helpers@1.0.2",
+      "name": "call-bind-apply-helpers",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "5"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/ljharb/call-bind-apply-helpers"
+        },
+        {
+          "name": "openssf:scorecard-unknown",
+          "value": "no_scorecard"
+        }
+      ],
+      "purl": "pkg:npm/call-bind-apply-helpers@1.0.2",
+      "type": "library",
+      "version": "1.0.2"
+    },
+    {
+      "bom-ref": "pkg:npm/call-bound@1.0.4",
+      "name": "call-bound",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "4"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/ljharb/call-bound"
+        },
+        {
+          "name": "openssf:scorecard-unknown",
+          "value": "no_scorecard"
+        }
+      ],
+      "purl": "pkg:npm/call-bound@1.0.4",
+      "type": "library",
+      "version": "1.0.4"
+    },
+    {
+      "bom-ref": "pkg:npm/content-disposition@2.0.1",
+      "name": "content-disposition",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/jshttp/content-disposition"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "6.4"
+        }
+      ],
+      "purl": "pkg:npm/content-disposition@2.0.1",
+      "type": "library",
+      "version": "2.0.1"
+    },
+    {
+      "bom-ref": "pkg:npm/content-type@2.1.0",
+      "name": "content-type",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/jshttp/content-type"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "7.4"
+        }
+      ],
+      "purl": "pkg:npm/content-type@2.1.0",
+      "type": "library",
+      "version": "2.1.0"
+    },
+    {
+      "bom-ref": "pkg:npm/cookie@0.7.2",
+      "name": "cookie",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/jshttp/cookie"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "7.9"
+        }
+      ],
+      "purl": "pkg:npm/cookie@0.7.2",
+      "type": "library",
+      "version": "0.7.2"
+    },
+    {
+      "bom-ref": "pkg:npm/cookie-signature@1.2.2",
+      "name": "cookie-signature",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/visionmedia/node-cookie-signature"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "2.3"
+        }
+      ],
+      "purl": "pkg:npm/cookie-signature@1.2.2",
+      "type": "library",
+      "version": "1.2.2"
+    },
+    {
+      "bom-ref": "pkg:npm/debug@4.4.3",
+      "name": "debug",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/debug-js/debug"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "2.8"
+        }
+      ],
+      "purl": "pkg:npm/debug@4.4.3",
+      "type": "library",
+      "version": "4.4.3"
+    },
+    {
+      "bom-ref": "pkg:npm/depd@2.0.0",
+      "name": "depd",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/dougwilson/nodejs-depd"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "2.8"
+        }
+      ],
+      "purl": "pkg:npm/depd@2.0.0",
+      "type": "library",
+      "version": "2.0.0"
+    },
+    {
+      "bom-ref": "pkg:npm/dunder-proto@1.0.1",
+      "name": "dunder-proto",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "6"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/es-shims/dunder-proto"
+        },
+        {
+          "name": "openssf:scorecard-unknown",
+          "value": "no_scorecard"
+        }
+      ],
+      "purl": "pkg:npm/dunder-proto@1.0.1",
+      "type": "library",
+      "version": "1.0.1"
+    },
+    {
+      "bom-ref": "pkg:npm/ee-first@1.1.1",
+      "name": "ee-first",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/jonathanong/ee-first"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "2.0"
+        }
+      ],
+      "purl": "pkg:npm/ee-first@1.1.1",
+      "type": "library",
+      "version": "1.1.1"
+    },
+    {
+      "bom-ref": "pkg:npm/encodeurl@2.0.3",
+      "name": "encodeurl",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/pillarjs/encodeurl"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "6.3"
+        }
+      ],
+      "purl": "pkg:npm/encodeurl@2.0.3",
+      "type": "library",
+      "version": "2.0.3"
+    },
+    {
+      "bom-ref": "pkg:npm/es-define-property@1.0.1",
+      "name": "es-define-property",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/ljharb/es-define-property"
+        },
+        {
+          "name": "openssf:scorecard-unknown",
+          "value": "no_scorecard"
+        }
+      ],
+      "purl": "pkg:npm/es-define-property@1.0.1",
+      "type": "library",
+      "version": "1.0.1"
+    },
+    {
+      "bom-ref": "pkg:npm/es-errors@1.3.0",
+      "name": "es-errors",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "3"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/ljharb/es-errors"
+        },
+        {
+          "name": "openssf:scorecard-unknown",
+          "value": "no_scorecard"
+        }
+      ],
+      "purl": "pkg:npm/es-errors@1.3.0",
+      "type": "library",
+      "version": "1.3.0"
+    },
+    {
+      "bom-ref": "pkg:npm/es-object-atoms@1.1.2",
+      "name": "es-object-atoms",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "5"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/ljharb/es-object-atoms"
+        },
+        {
+          "name": "openssf:scorecard-unknown",
+          "value": "no_scorecard"
+        }
+      ],
+      "purl": "pkg:npm/es-object-atoms@1.1.2",
+      "type": "library",
+      "version": "1.1.2"
+    },
+    {
+      "bom-ref": "pkg:npm/escape-html@1.0.3",
+      "name": "escape-html",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/component/escape-html"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "2.0"
+        }
+      ],
+      "purl": "pkg:npm/escape-html@1.0.3",
+      "type": "library",
+      "version": "1.0.3"
+    },
+    {
+      "bom-ref": "pkg:npm/etag@1.8.1",
+      "name": "etag",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/jshttp/etag"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "6.0"
+        }
+      ],
+      "purl": "pkg:npm/etag@1.8.1",
+      "type": "library",
+      "version": "1.8.1"
+    },
+    {
+      "bom-ref": "pkg:npm/finalhandler@2.1.1",
+      "name": "finalhandler",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/pillarjs/finalhandler"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "7.1"
+        }
+      ],
+      "purl": "pkg:npm/finalhandler@2.1.1",
+      "type": "library",
+      "version": "2.1.1"
+    },
+    {
+      "bom-ref": "pkg:npm/forwarded@0.2.0",
+      "name": "forwarded",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/jshttp/forwarded"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "5.1"
+        }
+      ],
+      "purl": "pkg:npm/forwarded@0.2.0",
+      "type": "library",
+      "version": "0.2.0"
+    },
+    {
+      "bom-ref": "pkg:npm/fresh@2.0.0",
+      "name": "fresh",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/jshttp/fresh"
+        },
+        {
+          "name": "openssf:scorecard-unknown",
+          "value": "no_scorecard"
+        }
+      ],
+      "purl": "pkg:npm/fresh@2.0.0",
+      "type": "library",
+      "version": "2.0.0"
+    },
+    {
+      "bom-ref": "pkg:npm/function-bind@1.1.2",
+      "name": "function-bind",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "5"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/raynos/function-bind"
+        },
+        {
+          "name": "openssf:scorecard-unknown",
+          "value": "no_scorecard"
+        }
+      ],
+      "purl": "pkg:npm/function-bind@1.1.2",
+      "type": "library",
+      "version": "1.1.2"
+    },
+    {
+      "bom-ref": "pkg:npm/generator-function@2.0.1",
+      "name": "generator-function",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "5"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/timothygu/generator-function"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "3.1"
+        }
+      ],
+      "purl": "pkg:npm/generator-function@2.0.1",
+      "type": "library",
+      "version": "2.0.1"
+    },
+    {
+      "bom-ref": "pkg:npm/get-intrinsic@1.3.1",
+      "name": "get-intrinsic",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "4"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/ljharb/get-intrinsic"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "3.8"
+        }
+      ],
+      "purl": "pkg:npm/get-intrinsic@1.3.1",
+      "type": "library",
+      "version": "1.3.1"
+    },
+    {
+      "bom-ref": "pkg:npm/get-proto@1.0.1",
+      "name": "get-proto",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "5"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/ljharb/get-proto"
+        },
+        {
+          "name": "openssf:scorecard-unknown",
+          "value": "no_scorecard"
+        }
+      ],
+      "purl": "pkg:npm/get-proto@1.0.1",
+      "type": "library",
+      "version": "1.0.1"
+    },
+    {
+      "bom-ref": "pkg:npm/gopd@1.2.0",
+      "name": "gopd",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "5"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/ljharb/gopd"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "3.8"
+        }
+      ],
+      "purl": "pkg:npm/gopd@1.2.0",
+      "type": "library",
+      "version": "1.2.0"
+    },
+    {
+      "bom-ref": "pkg:npm/has-symbols@1.1.0",
+      "name": "has-symbols",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "5"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/inspect-js/has-symbols"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "3.8"
+        }
+      ],
+      "purl": "pkg:npm/has-symbols@1.1.0",
+      "type": "library",
+      "version": "1.1.0"
+    },
+    {
+      "bom-ref": "pkg:npm/hasown@2.0.4",
+      "name": "hasown",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "5"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/inspect-js/hasown"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "3.8"
+        }
+      ],
+      "purl": "pkg:npm/hasown@2.0.4",
+      "type": "library",
+      "version": "2.0.4"
+    },
+    {
+      "bom-ref": "pkg:npm/http-errors@2.0.1",
+      "name": "http-errors",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/jshttp/http-errors"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "7.2"
+        }
+      ],
+      "purl": "pkg:npm/http-errors@2.0.1",
+      "type": "library",
+      "version": "2.0.1"
+    },
+    {
+      "bom-ref": "pkg:npm/iconv-lite@0.7.3",
+      "name": "iconv-lite",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/pillarjs/iconv-lite"
+        },
+        {
+          "name": "openssf:scorecard-unknown",
+          "value": "no_scorecard"
+        }
+      ],
+      "purl": "pkg:npm/iconv-lite@0.7.3",
+      "type": "library",
+      "version": "0.7.3"
+    },
+    {
+      "bom-ref": "pkg:npm/inherits@2.0.4",
+      "name": "inherits",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/isaacs/inherits"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "3.6"
+        }
+      ],
+      "purl": "pkg:npm/inherits@2.0.4",
+      "type": "library",
+      "version": "2.0.4"
+    },
+    {
+      "bom-ref": "pkg:npm/ipaddr.js@1.9.1",
+      "name": "ipaddr.js",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/whitequark/ipaddr.js"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "5.2"
+        }
+      ],
+      "purl": "pkg:npm/ipaddr.js@1.9.1",
+      "type": "library",
+      "version": "1.9.1"
+    },
+    {
+      "bom-ref": "pkg:npm/is-promise@4.0.0",
+      "name": "is-promise",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/then/is-promise"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "4.1"
+        }
+      ],
+      "purl": "pkg:npm/is-promise@4.0.0",
+      "type": "library",
+      "version": "4.0.0"
+    },
+    {
+      "bom-ref": "pkg:npm/math-intrinsics@1.1.0",
+      "name": "math-intrinsics",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "5"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/es-shims/math-intrinsics"
+        },
+        {
+          "name": "openssf:scorecard-unknown",
+          "value": "no_scorecard"
+        }
+      ],
+      "purl": "pkg:npm/math-intrinsics@1.1.0",
+      "type": "library",
+      "version": "1.1.0"
+    },
+    {
+      "bom-ref": "pkg:npm/media-typer@1.1.1",
+      "name": "media-typer",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/jshttp/media-typer"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "5.6"
+        }
+      ],
+      "purl": "pkg:npm/media-typer@1.1.1",
+      "type": "library",
+      "version": "1.1.1"
+    },
+    {
+      "bom-ref": "pkg:npm/merge-descriptors@2.0.0",
+      "name": "merge-descriptors",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/sindresorhus/merge-descriptors"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "3.4"
+        }
+      ],
+      "purl": "pkg:npm/merge-descriptors@2.0.0",
+      "type": "library",
+      "version": "2.0.0"
+    },
+    {
+      "bom-ref": "pkg:npm/mime-db@1.54.0",
+      "name": "mime-db",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/jshttp/mime-db"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "6.6"
+        }
+      ],
+      "purl": "pkg:npm/mime-db@1.54.0",
+      "type": "library",
+      "version": "1.54.0"
+    },
+    {
+      "bom-ref": "pkg:npm/mime-types@3.0.2",
+      "name": "mime-types",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/jshttp/mime-types"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "6.9"
+        }
+      ],
+      "purl": "pkg:npm/mime-types@3.0.2",
+      "type": "library",
+      "version": "3.0.2"
+    },
+    {
+      "bom-ref": "pkg:npm/ms@2.1.3",
+      "name": "ms",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/vercel/ms"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "5.0"
+        }
+      ],
+      "purl": "pkg:npm/ms@2.1.3",
+      "type": "library",
+      "version": "2.1.3"
+    },
+    {
+      "bom-ref": "pkg:npm/negotiator@1.1.0",
+      "name": "negotiator",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/jshttp/negotiator"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "6.9"
+        }
+      ],
+      "purl": "pkg:npm/negotiator@1.1.0",
+      "type": "library",
+      "version": "1.1.0"
+    },
+    {
+      "bom-ref": "pkg:npm/object-inspect@1.14.0",
+      "name": "object-inspect",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "3"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/inspect-js/object-inspect"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "5.1"
+        }
+      ],
+      "purl": "pkg:npm/object-inspect@1.14.0",
+      "type": "library",
+      "version": "1.14.0"
+    },
+    {
+      "bom-ref": "pkg:npm/on-finished@2.4.2",
+      "name": "on-finished",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/jshttp/on-finished"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "7.2"
+        }
+      ],
+      "purl": "pkg:npm/on-finished@2.4.2",
+      "type": "library",
+      "version": "2.4.2"
+    },
+    {
+      "bom-ref": "pkg:npm/once@1.4.0",
+      "name": "once",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/isaacs/once"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "3.6"
+        }
+      ],
+      "purl": "pkg:npm/once@1.4.0",
+      "type": "library",
+      "version": "1.4.0"
+    },
+    {
+      "bom-ref": "pkg:npm/parseurl@1.3.3",
+      "name": "parseurl",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/pillarjs/parseurl"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "6.2"
+        }
+      ],
+      "purl": "pkg:npm/parseurl@1.3.3",
+      "type": "library",
+      "version": "1.3.3"
+    },
+    {
+      "bom-ref": "pkg:npm/path-to-regexp@8.4.2",
+      "name": "path-to-regexp",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/pillarjs/path-to-regexp"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "7.1"
+        }
+      ],
+      "purl": "pkg:npm/path-to-regexp@8.4.2",
+      "type": "library",
+      "version": "8.4.2"
+    },
+    {
+      "bom-ref": "pkg:npm/proxy-addr@2.0.8",
+      "name": "proxy-addr",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/jshttp/proxy-addr"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "7.3"
+        }
+      ],
+      "purl": "pkg:npm/proxy-addr@2.0.8",
+      "type": "library",
+      "version": "2.0.8"
+    },
+    {
+      "bom-ref": "pkg:npm/qs@6.17.2",
+      "name": "qs",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/ljharb/qs"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "5.8"
+        }
+      ],
+      "purl": "pkg:npm/qs@6.17.2",
+      "type": "library",
+      "version": "6.17.2"
+    },
+    {
+      "bom-ref": "pkg:npm/range-parser@1.3.0",
+      "name": "range-parser",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/jshttp/range-parser"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "6.7"
+        }
+      ],
+      "purl": "pkg:npm/range-parser@1.3.0",
+      "type": "library",
+      "version": "1.3.0"
+    },
+    {
+      "bom-ref": "pkg:npm/raw-body@3.0.2",
+      "name": "raw-body",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/stream-utils/raw-body"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "6.0"
+        }
+      ],
+      "purl": "pkg:npm/raw-body@3.0.2",
+      "type": "library",
+      "version": "3.0.2"
+    },
+    {
+      "bom-ref": "pkg:npm/router@2.3.0",
+      "name": "router",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/pillarjs/router"
+        },
+        {
+          "name": "openssf:scorecard-unknown",
+          "value": "no_scorecard"
+        }
+      ],
+      "purl": "pkg:npm/router@2.3.0",
+      "type": "library",
+      "version": "2.3.0"
+    },
+    {
+      "bom-ref": "pkg:npm/safer-buffer@2.1.2",
+      "name": "safer-buffer",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "3"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/chalker/safer-buffer"
+        },
+        {
+          "name": "openssf:scorecard-unknown",
+          "value": "no_scorecard"
+        }
+      ],
+      "purl": "pkg:npm/safer-buffer@2.1.2",
+      "type": "library",
+      "version": "2.1.2"
+    },
+    {
+      "bom-ref": "pkg:npm/send@1.2.1",
+      "name": "send",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/pillarjs/send"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "6.7"
+        }
+      ],
+      "purl": "pkg:npm/send@1.2.1",
+      "type": "library",
+      "version": "1.2.1"
+    },
+    {
+      "bom-ref": "pkg:npm/serve-static@2.2.1",
+      "name": "serve-static",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/expressjs/serve-static"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "7.0"
+        }
+      ],
+      "purl": "pkg:npm/serve-static@2.2.1",
+      "type": "library",
+      "version": "2.2.1"
+    },
+    {
+      "bom-ref": "pkg:npm/setprototypeof@1.2.0",
+      "name": "setprototypeof",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/wesleytodd/setprototypeof"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "3.2"
+        }
+      ],
+      "purl": "pkg:npm/setprototypeof@1.2.0",
+      "type": "library",
+      "version": "1.2.0"
+    },
+    {
+      "bom-ref": "pkg:npm/side-channel@1.1.1",
+      "name": "side-channel",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/ljharb/side-channel"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "3.8"
+        }
+      ],
+      "purl": "pkg:npm/side-channel@1.1.1",
+      "type": "library",
+      "version": "1.1.1"
+    },
+    {
+      "bom-ref": "pkg:npm/side-channel-list@1.0.1",
+      "name": "side-channel-list",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "3"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/ljharb/side-channel-list"
+        },
+        {
+          "name": "openssf:scorecard-unknown",
+          "value": "no_scorecard"
+        }
+      ],
+      "purl": "pkg:npm/side-channel-list@1.0.1",
+      "type": "library",
+      "version": "1.0.1"
+    },
+    {
+      "bom-ref": "pkg:npm/side-channel-map@1.0.1",
+      "name": "side-channel-map",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "3"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/ljharb/side-channel-map"
+        },
+        {
+          "name": "openssf:scorecard-unknown",
+          "value": "no_scorecard"
+        }
+      ],
+      "purl": "pkg:npm/side-channel-map@1.0.1",
+      "type": "library",
+      "version": "1.0.1"
+    },
+    {
+      "bom-ref": "pkg:npm/side-channel-weakmap@1.0.2",
+      "name": "side-channel-weakmap",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "3"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/ljharb/side-channel-weakmap"
+        },
+        {
+          "name": "openssf:scorecard-unknown",
+          "value": "no_scorecard"
+        }
+      ],
+      "purl": "pkg:npm/side-channel-weakmap@1.0.2",
+      "type": "library",
+      "version": "1.0.2"
+    },
+    {
+      "bom-ref": "pkg:npm/statuses@2.0.2",
+      "name": "statuses",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/jshttp/statuses"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "7.1"
+        }
+      ],
+      "purl": "pkg:npm/statuses@2.0.2",
+      "type": "library",
+      "version": "2.0.2"
+    },
+    {
+      "bom-ref": "pkg:npm/toidentifier@1.0.1",
+      "name": "toidentifier",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/component/toidentifier"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "2.8"
+        }
+      ],
+      "purl": "pkg:npm/toidentifier@1.0.1",
+      "type": "library",
+      "version": "1.0.1"
+    },
+    {
+      "bom-ref": "pkg:npm/type-is@2.1.0",
+      "name": "type-is",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/jshttp/type-is"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "6.8"
+        }
+      ],
+      "purl": "pkg:npm/type-is@2.1.0",
+      "type": "library",
+      "version": "2.1.0"
+    },
+    {
+      "bom-ref": "pkg:npm/unpipe@1.0.0",
+      "name": "unpipe",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "3"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/stream-utils/unpipe"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "2.0"
+        }
+      ],
+      "purl": "pkg:npm/unpipe@1.0.0",
+      "type": "library",
+      "version": "1.0.0"
+    },
+    {
+      "bom-ref": "pkg:npm/vary@1.1.2",
+      "name": "vary",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/jshttp/vary"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "6.0"
+        }
+      ],
+      "purl": "pkg:npm/vary@1.1.2",
+      "type": "library",
+      "version": "1.1.2"
+    },
+    {
+      "bom-ref": "pkg:npm/wrappy@1.0.2",
+      "name": "wrappy",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/npm/wrappy"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "3.7"
+        }
+      ],
+      "purl": "pkg:npm/wrappy@1.0.2",
+      "type": "library",
+      "version": "1.0.2"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "pkg:npm/mime-types@3.0.2",
+        "pkg:npm/negotiator@1.1.0"
+      ],
+      "ref": "pkg:npm/accepts@2.0.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/async-function@1.0.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/async-generator-function@1.0.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/bytes@3.1.2",
+        "pkg:npm/content-type@2.1.0",
+        "pkg:npm/debug@4.4.3",
+        "pkg:npm/http-errors@2.0.1",
+        "pkg:npm/iconv-lite@0.7.3",
+        "pkg:npm/on-finished@2.4.2",
+        "pkg:npm/qs@6.17.2",
+        "pkg:npm/raw-body@3.0.2",
+        "pkg:npm/type-is@2.1.0"
+      ],
+      "ref": "pkg:npm/body-parser@2.4.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/bytes@3.1.2"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/es-errors@1.3.0",
+        "pkg:npm/function-bind@1.1.2"
+      ],
+      "ref": "pkg:npm/call-bind-apply-helpers@1.0.2"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/call-bind-apply-helpers@1.0.2",
+        "pkg:npm/get-intrinsic@1.3.1"
+      ],
+      "ref": "pkg:npm/call-bound@1.0.4"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/content-disposition@2.0.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/content-type@2.1.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/cookie-signature@1.2.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/cookie@0.7.2"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/ms@2.1.3"
+      ],
+      "ref": "pkg:npm/debug@4.4.3"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/depd@2.0.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/call-bind-apply-helpers@1.0.2",
+        "pkg:npm/es-errors@1.3.0",
+        "pkg:npm/gopd@1.2.0"
+      ],
+      "ref": "pkg:npm/dunder-proto@1.0.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/ee-first@1.1.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/encodeurl@2.0.3"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/es-define-property@1.0.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/es-errors@1.3.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/es-errors@1.3.0"
+      ],
+      "ref": "pkg:npm/es-object-atoms@1.1.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/escape-html@1.0.3"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/etag@1.8.1"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/accepts@2.0.0",
+        "pkg:npm/body-parser@2.4.0",
+        "pkg:npm/content-disposition@2.0.1",
+        "pkg:npm/content-type@2.1.0",
+        "pkg:npm/cookie-signature@1.2.2",
+        "pkg:npm/cookie@0.7.2",
+        "pkg:npm/debug@4.4.3",
+        "pkg:npm/depd@2.0.0",
+        "pkg:npm/encodeurl@2.0.3",
+        "pkg:npm/escape-html@1.0.3",
+        "pkg:npm/etag@1.8.1",
+        "pkg:npm/finalhandler@2.1.1",
+        "pkg:npm/fresh@2.0.0",
+        "pkg:npm/http-errors@2.0.1",
+        "pkg:npm/merge-descriptors@2.0.0",
+        "pkg:npm/mime-types@3.0.2",
+        "pkg:npm/on-finished@2.4.2",
+        "pkg:npm/once@1.4.0",
+        "pkg:npm/parseurl@1.3.3",
+        "pkg:npm/proxy-addr@2.0.8",
+        "pkg:npm/qs@6.17.2",
+        "pkg:npm/range-parser@1.3.0",
+        "pkg:npm/router@2.3.0",
+        "pkg:npm/send@1.2.1",
+        "pkg:npm/serve-static@2.2.1",
+        "pkg:npm/statuses@2.0.2",
+        "pkg:npm/type-is@2.1.0",
+        "pkg:npm/vary@1.1.2"
+      ],
+      "ref": "pkg:npm/express@5.3.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/debug@4.4.3",
+        "pkg:npm/encodeurl@2.0.3",
+        "pkg:npm/escape-html@1.0.3",
+        "pkg:npm/on-finished@2.4.2",
+        "pkg:npm/parseurl@1.3.3",
+        "pkg:npm/statuses@2.0.2"
+      ],
+      "ref": "pkg:npm/finalhandler@2.1.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/forwarded@0.2.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/fresh@2.0.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/function-bind@1.1.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/generator-function@2.0.1"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/async-function@1.0.0",
+        "pkg:npm/async-generator-function@1.0.0",
+        "pkg:npm/call-bind-apply-helpers@1.0.2",
+        "pkg:npm/es-define-property@1.0.1",
+        "pkg:npm/es-errors@1.3.0",
+        "pkg:npm/es-object-atoms@1.1.2",
+        "pkg:npm/function-bind@1.1.2",
+        "pkg:npm/generator-function@2.0.1",
+        "pkg:npm/get-proto@1.0.1",
+        "pkg:npm/gopd@1.2.0",
+        "pkg:npm/has-symbols@1.1.0",
+        "pkg:npm/hasown@2.0.4",
+        "pkg:npm/math-intrinsics@1.1.0"
+      ],
+      "ref": "pkg:npm/get-intrinsic@1.3.1"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/dunder-proto@1.0.1",
+        "pkg:npm/es-object-atoms@1.1.2"
+      ],
+      "ref": "pkg:npm/get-proto@1.0.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/gopd@1.2.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/has-symbols@1.1.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/function-bind@1.1.2"
+      ],
+      "ref": "pkg:npm/hasown@2.0.4"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/depd@2.0.0",
+        "pkg:npm/inherits@2.0.4",
+        "pkg:npm/setprototypeof@1.2.0",
+        "pkg:npm/statuses@2.0.2",
+        "pkg:npm/toidentifier@1.0.1"
+      ],
+      "ref": "pkg:npm/http-errors@2.0.1"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/safer-buffer@2.1.2"
+      ],
+      "ref": "pkg:npm/iconv-lite@0.7.3"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/inherits@2.0.4"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/ipaddr.js@1.9.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/is-promise@4.0.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/math-intrinsics@1.1.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/media-typer@1.1.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/merge-descriptors@2.0.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/mime-db@1.54.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/mime-db@1.54.0"
+      ],
+      "ref": "pkg:npm/mime-types@3.0.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/ms@2.1.3"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/content-type@2.1.0"
+      ],
+      "ref": "pkg:npm/negotiator@1.1.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/object-inspect@1.14.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/ee-first@1.1.1"
+      ],
+      "ref": "pkg:npm/on-finished@2.4.2"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/wrappy@1.0.2"
+      ],
+      "ref": "pkg:npm/once@1.4.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/parseurl@1.3.3"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/path-to-regexp@8.4.2"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/forwarded@0.2.0",
+        "pkg:npm/ipaddr.js@1.9.1"
+      ],
+      "ref": "pkg:npm/proxy-addr@2.0.8"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/es-define-property@1.0.1",
+        "pkg:npm/side-channel@1.1.1"
+      ],
+      "ref": "pkg:npm/qs@6.17.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/range-parser@1.3.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/bytes@3.1.2",
+        "pkg:npm/http-errors@2.0.1",
+        "pkg:npm/iconv-lite@0.7.3",
+        "pkg:npm/unpipe@1.0.0"
+      ],
+      "ref": "pkg:npm/raw-body@3.0.2"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/debug@4.4.3",
+        "pkg:npm/depd@2.0.0",
+        "pkg:npm/is-promise@4.0.0",
+        "pkg:npm/parseurl@1.3.3",
+        "pkg:npm/path-to-regexp@8.4.2"
+      ],
+      "ref": "pkg:npm/router@2.3.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/safer-buffer@2.1.2"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/debug@4.4.3",
+        "pkg:npm/encodeurl@2.0.3",
+        "pkg:npm/escape-html@1.0.3",
+        "pkg:npm/etag@1.8.1",
+        "pkg:npm/fresh@2.0.0",
+        "pkg:npm/http-errors@2.0.1",
+        "pkg:npm/mime-types@3.0.2",
+        "pkg:npm/ms@2.1.3",
+        "pkg:npm/on-finished@2.4.2",
+        "pkg:npm/range-parser@1.3.0",
+        "pkg:npm/statuses@2.0.2"
+      ],
+      "ref": "pkg:npm/send@1.2.1"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/encodeurl@2.0.3",
+        "pkg:npm/escape-html@1.0.3",
+        "pkg:npm/parseurl@1.3.3",
+        "pkg:npm/send@1.2.1"
+      ],
+      "ref": "pkg:npm/serve-static@2.2.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/setprototypeof@1.2.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/es-errors@1.3.0",
+        "pkg:npm/object-inspect@1.14.0"
+      ],
+      "ref": "pkg:npm/side-channel-list@1.0.1"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/call-bound@1.0.4",
+        "pkg:npm/es-errors@1.3.0",
+        "pkg:npm/get-intrinsic@1.3.1",
+        "pkg:npm/object-inspect@1.14.0"
+      ],
+      "ref": "pkg:npm/side-channel-map@1.0.1"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/call-bound@1.0.4",
+        "pkg:npm/es-errors@1.3.0",
+        "pkg:npm/get-intrinsic@1.3.1",
+        "pkg:npm/object-inspect@1.14.0",
+        "pkg:npm/side-channel-map@1.0.1"
+      ],
+      "ref": "pkg:npm/side-channel-weakmap@1.0.2"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/es-errors@1.3.0",
+        "pkg:npm/object-inspect@1.14.0",
+        "pkg:npm/side-channel-list@1.0.1",
+        "pkg:npm/side-channel-map@1.0.1",
+        "pkg:npm/side-channel-weakmap@1.0.2"
+      ],
+      "ref": "pkg:npm/side-channel@1.1.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/statuses@2.0.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/toidentifier@1.0.1"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/content-type@2.1.0",
+        "pkg:npm/media-typer@1.1.1",
+        "pkg:npm/mime-types@3.0.2"
+      ],
+      "ref": "pkg:npm/type-is@2.1.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/unpipe@1.0.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/vary@1.1.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:npm/wrappy@1.0.2"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "pkg:npm/express@5.3.0",
+      "name": "express",
+      "purl": "pkg:npm/express@5.3.0",
+      "type": "library",
+      "version": "5.3.0"
+    },
+    "timestamp": "2026-12-12T20:09:16Z",
+    "tools": {
+      "components": [
+        {
+          "name": "bear-inherited-risk-pilot",
+          "type": "application",
+          "version": "0.1.0"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:f3be0127-7832-5203-8684-dd4bd956542c",
+  "specVersion": "1.5",
+  "version": 1
+}

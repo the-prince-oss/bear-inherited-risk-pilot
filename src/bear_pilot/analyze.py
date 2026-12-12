@@ -1,0 +1,285 @@
+"""Offline analysis of a snapshot. Nothing here touches the network.
+
+Definitions (all thresholds are parameters, defaults documented in the README):
+
+* weak package   : its source repository has a Scorecard aggregate score < ``weak_below`` (5.0)
+* strong root    : the root's own repository scores >= ``strong_from`` (7.0)
+* unknown        : no GitHub source repo, no Scorecard result, or a fetch error. Unknowns are
+                   reported separately and never counted as weak *or* as healthy.
+* advisory       : the exact package version appears in OSV
+"""
+
+from __future__ import annotations
+
+import statistics
+from collections import Counter, defaultdict
+from typing import Any
+
+# Scorecard checks a contributor can usually fix with one PR / config change.
+AUTOMATABLE = frozenset(
+    {
+        "Pinned-Dependencies",
+        "Token-Permissions",
+        "Security-Policy",
+        "SAST",
+        "Dependency-Update-Tool",
+        "Signed-Releases",
+        "Packaging",
+        "License",
+        "Binary-Artifacts",
+        "Dangerous-Workflow",
+    }
+)
+# Checks that mostly reflect how many people maintain the project (BEAR fairness angle:
+# a solo maintainer cannot "fix" these with a PR).
+CAPACITY = frozenset({"Code-Review", "Maintained", "Contributors", "Branch-Protection", "CI-Tests", "Fuzzing", "CII-Best-Practices"})
+
+WEAK_BELOW = 5.0
+STRONG_FROM = 7.0
+
+
+def check_kind(name: str) -> str:
+    if name in AUTOMATABLE:
+        return "automatable"
+    if name in CAPACITY:
+        return "capacity"
+    return "other"
+
+
+def package_info(snapshot: dict[str, Any], key: str) -> dict[str, Any]:
+    pkg = snapshot["packages"].get(key, {})
+    repo = pkg.get("repo")
+    card = snapshot["scorecards"].get(repo) if repo else None
+    unknown: str | None = None
+    score: float | None = None
+    if pkg.get("repo_status") == "error":
+        unknown = "fetch_error"
+    elif not repo:
+        unknown = "no_github_repo"
+    elif not card or card.get("status") == "not_found":
+        unknown = "no_scorecard"
+    elif card.get("status") == "error":
+        unknown = "fetch_error"
+    else:
+        score = card["score"]
+    return {
+        "key": key,
+        "repo": repo,
+        "score": score,
+        "unknown": unknown,
+        "osv": list(pkg.get("osv", [])),
+        "checks": (card or {}).get("checks", {}),
+    }
+
+
+def is_weak(info: dict[str, Any], weak_below: float = WEAK_BELOW) -> bool:
+    return info["score"] is not None and info["score"] < weak_below
+
+
+def _system_of(key: str) -> str:
+    return key.split(":", 1)[0]
+
+
+# --------------------------------------------------------------------------- Q1
+
+
+def failing_checks(snapshot: dict[str, Any], weak_below: float = WEAK_BELOW) -> dict[str, Any]:
+    """Which Scorecard checks fail most, per ecosystem, over unique scored repositories."""
+    repos_by_system: dict[str, set[str]] = defaultdict(set)
+    for root in snapshot["roots"]:
+        for n in root["nodes"]:
+            info = package_info(snapshot, n["key"])
+            if info["repo"] and info["score"] is not None:
+                repos_by_system[_system_of(n["key"])].add(info["repo"])
+
+    result: dict[str, Any] = {}
+    for system, repos in sorted(repos_by_system.items()):
+        fails: Counter[str] = Counter()
+        evaluated: Counter[str] = Counter()
+        for repo in repos:
+            for name, score in snapshot["scorecards"][repo]["checks"].items():
+                if score is None or score < 0:  # -1 = check could not be evaluated
+                    continue
+                evaluated[name] += 1
+                if score < weak_below:
+                    fails[name] += 1
+        rows = [
+            {
+                "check": name,
+                "kind": check_kind(name),
+                "failing_repos": fails[name],
+                "evaluated_repos": evaluated[name],
+                "fail_rate": round(fails[name] / evaluated[name], 4),
+            }
+            for name in evaluated
+        ]
+        rows.sort(key=lambda r: (-r["fail_rate"], r["check"]))
+        total_fails = sum(fails.values())
+        by_kind = Counter()
+        for name, n in fails.items():
+            by_kind[check_kind(name)] += n
+        result[system] = {
+            "scored_repos": len(repos),
+            "checks": rows,
+            "failure_share_by_kind": {
+                k: round(v / total_fails, 4) if total_fails else 0.0 for k, v in sorted(by_kind.items())
+            },
+        }
+    return result
+
+
+# --------------------------------------------------------------------------- Q2
+
+
+def root_inheritance(
+    snapshot: dict[str, Any], weak_below: float = WEAK_BELOW, strong_from: float = STRONG_FROM
+) -> dict[str, Any]:
+    rows: list[dict[str, Any]] = []
+    for root in snapshot["roots"]:
+        self_info = package_info(snapshot, root["id"])
+        deps = [n for n in root["nodes"] if n["relation"] != "SELF"]
+        stats = Counter()
+        weak_with_advisory = 0
+        for n in deps:
+            info = package_info(snapshot, n["key"])
+            direct = n["relation"] == "DIRECT"
+            stats["direct" if direct else "transitive"] += 1
+            if info["unknown"]:
+                stats["unknown"] += 1
+            elif is_weak(info, weak_below):
+                stats["weak_direct" if direct else "weak_transitive"] += 1
+                if info["osv"]:
+                    weak_with_advisory += 1
+            if info["osv"]:
+                stats["with_advisory"] += 1
+        weak = stats["weak_direct"] + stats["weak_transitive"]
+        known = len(deps) - stats["unknown"]
+        rows.append(
+            {
+                "root": root["id"],
+                "system": root["system"],
+                "root_score": self_info["score"],
+                "root_unknown": self_info["unknown"],
+                "strong": self_info["score"] is not None and self_info["score"] >= strong_from,
+                "dependencies": len(deps),
+                "direct": stats["direct"],
+                "transitive": stats["transitive"],
+                "unknown": stats["unknown"],
+                "weak_direct": stats["weak_direct"],
+                "weak_transitive": stats["weak_transitive"],
+                "weak_share_of_known": round(weak / known, 4) if known else None,
+                "with_advisory": stats["with_advisory"],
+                "weak_without_advisory": weak - weak_with_advisory,
+            }
+        )
+
+    def summarize(subset: list[dict[str, Any]]) -> dict[str, Any]:
+        with_deps = [r for r in subset if r["dependencies"]]
+        inheriting = [r for r in with_deps if r["weak_direct"] + r["weak_transitive"] > 0]
+        only_transitive = [r for r in inheriting if r["weak_direct"] == 0]
+        shares = [r["weak_share_of_known"] for r in with_deps if r["weak_share_of_known"] is not None]
+        weak_total = sum(r["weak_direct"] + r["weak_transitive"] for r in subset)
+        weak_no_adv = sum(r["weak_without_advisory"] for r in subset)
+        return {
+            "roots": len(subset),
+            "roots_with_dependencies": len(with_deps),
+            "inherit_weak": len(inheriting),
+            "inherit_weak_only_via_transitive": len(only_transitive),
+            "median_weak_share_of_known": round(statistics.median(shares), 4) if shares else None,
+            "weak_dependency_versions": weak_total,
+            "weak_without_any_advisory": weak_no_adv,
+            "weak_without_any_advisory_share": round(weak_no_adv / weak_total, 4) if weak_total else None,
+        }
+
+    summary: dict[str, Any] = {"all_roots": summarize(rows), "strong_roots": summarize([r for r in rows if r["strong"]])}
+    for system in sorted({r["system"] for r in rows}):
+        summary[f"strong_roots/{system}"] = summarize([r for r in rows if r["strong"] and r["system"] == system])
+    return {"per_root": rows, "summary": summary}
+
+
+# --------------------------------------------------------------------------- Q3
+
+
+def shared_weak_dependencies(
+    snapshot: dict[str, Any], weak_below: float = WEAK_BELOW, top: int = 10
+) -> dict[str, Any]:
+    roots_of: dict[str, set[str]] = defaultdict(set)
+    for root in snapshot["roots"]:
+        for n in root["nodes"]:
+            if n["relation"] != "SELF":
+                roots_of[n["key"]].add(root["id"])
+
+    rows = []
+    for key, roots in roots_of.items():
+        info = package_info(snapshot, key)
+        if is_weak(info, weak_below):
+            rows.append(
+                {
+                    "package": key,
+                    "repo": info["repo"],
+                    "score": info["score"],
+                    "advisories": len(info["osv"]),
+                    "roots": len(roots),
+                    "systems": sorted({r.split(":", 1)[0] for r in roots}),
+                }
+            )
+    rows.sort(key=lambda r: (-r["roots"], r["score"], r["package"]))
+
+    by_repo: dict[str, dict[str, Any]] = {}
+    for r in rows:
+        agg = by_repo.setdefault(r["repo"], {"repo": r["repo"], "score": r["score"], "packages": set(), "root_ids": set()})
+        agg["packages"].add(r["package"])
+    for key, roots in roots_of.items():
+        info = package_info(snapshot, key)
+        if info["repo"] in by_repo and is_weak(info, weak_below):
+            by_repo[info["repo"]]["root_ids"] |= roots
+    repo_rows = sorted(
+        (
+            {
+                "repo": a["repo"],
+                "score": a["score"],
+                "package_versions": len(a["packages"]),
+                "roots": len(a["root_ids"]),
+                "systems": sorted({r.split(":", 1)[0] for r in a["root_ids"]}),
+            }
+            for a in by_repo.values()
+        ),
+        key=lambda r: (-r["roots"], r["score"], r["repo"]),
+    )
+    return {
+        "weak_package_versions": len(rows),
+        "top_package_versions": rows[:top],
+        "top_repositories": repo_rows[:top],
+        "cross_ecosystem_repositories": [r for r in repo_rows if len(r["systems"]) > 1][:top],
+    }
+
+
+# ------------------------------------------------------------------- coverage
+
+
+def coverage(snapshot: dict[str, Any]) -> dict[str, Any]:
+    """How much of the graph we could actually score (BEAR: be explicit about unknowns)."""
+    out: dict[str, Any] = {}
+    seen: set[str] = set()
+    for root in snapshot["roots"]:
+        for n in root["nodes"]:
+            seen.add(n["key"])
+    by_system: dict[str, Counter[str]] = defaultdict(Counter)
+    for key in seen:
+        info = package_info(snapshot, key)
+        by_system[_system_of(key)][info["unknown"] or "scored"] += 1
+    for system, c in sorted(by_system.items()):
+        total = sum(c.values())
+        out[system] = {"package_versions": total, **{k: c[k] for k in sorted(c)}, "scored_share": round(c["scored"] / total, 4)}
+    return out
+
+
+def analyze(snapshot: dict[str, Any], weak_below: float = WEAK_BELOW, strong_from: float = STRONG_FROM) -> dict[str, Any]:
+    return {
+        "parameters": {"weak_below": weak_below, "strong_from": strong_from},
+        "collected_at": snapshot["meta"]["collected_at"],
+        "coverage": coverage(snapshot),
+        "q1_failing_checks": failing_checks(snapshot, weak_below),
+        "q2_inheritance": root_inheritance(snapshot, weak_below, strong_from),
+        "q3_shared_weak": shared_weak_dependencies(snapshot, weak_below),
+    }

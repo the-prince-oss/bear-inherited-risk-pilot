@@ -1,0 +1,103 @@
+from bear_pilot import analyze as an
+
+
+def test_package_info_explains_every_kind_of_unknown(snapshot):
+    snapshot["packages"]["pypi:f@1"] = {"repo": "github.com/o/f", "repo_status": "ok", "osv": []}
+    snapshot["scorecards"]["github.com/o/f"] = {"status": "not_found"}
+    snapshot["packages"]["pypi:g@1"] = {"repo": None, "repo_status": "error", "osv": []}
+    snapshot["packages"]["pypi:h@1"] = {"repo": "github.com/o/h", "repo_status": "ok", "osv": []}
+    snapshot["scorecards"]["github.com/o/h"] = {"status": "error"}
+
+    assert an.package_info(snapshot, "pypi:e@1")["unknown"] == "no_github_repo"
+    assert an.package_info(snapshot, "pypi:f@1")["unknown"] == "no_scorecard"
+    assert an.package_info(snapshot, "pypi:g@1")["unknown"] == "fetch_error"
+    assert an.package_info(snapshot, "pypi:h@1")["unknown"] == "fetch_error"
+    assert an.package_info(snapshot, "pypi:b@1")["unknown"] is None
+    assert an.package_info(snapshot, "pypi:b@1")["score"] == 3.0
+
+
+def test_unknown_is_neither_weak_nor_healthy(snapshot):
+    info = an.package_info(snapshot, "pypi:e@1")
+    assert info["score"] is None
+    assert not an.is_weak(info)
+
+
+def test_failing_checks_exclude_inconclusive_results_and_split_by_kind(snapshot):
+    q1 = an.failing_checks(snapshot)["pypi"]
+    by_check = {r["check"]: r for r in q1["checks"]}
+
+    assert "Maintained" not in by_check  # -1 means "could not be evaluated"
+    # repos scored in pypi: a, b, c, d, z -> Code-Review evaluated for a, b, c, d
+    assert by_check["Code-Review"]["evaluated_repos"] == 4
+    assert by_check["Code-Review"]["failing_repos"] == 2  # b (0) and d (0)
+    assert by_check["Code-Review"]["kind"] == "capacity"
+    assert by_check["Security-Policy"]["kind"] == "automatable"
+    assert set(q1["failure_share_by_kind"]) == {"automatable", "capacity"}
+    assert abs(sum(q1["failure_share_by_kind"].values()) - 1.0) < 1e-3
+
+
+def test_root_inheritance_counts_direct_transitive_and_unknown(snapshot):
+    rows = {r["root"]: r for r in an.root_inheritance(snapshot)["per_root"]}
+    a = rows["pypi:a@1"]
+
+    assert (a["dependencies"], a["direct"], a["transitive"], a["unknown"]) == (4, 2, 2, 1)
+    assert (a["weak_direct"], a["weak_transitive"]) == (1, 1)
+    assert a["with_advisory"] == 1
+    assert a["weak_without_advisory"] == 1
+    assert a["weak_share_of_known"] == round(2 / 3, 4)
+    assert a["strong"] is True
+    assert rows["pypi:z@1"]["strong"] is False
+
+
+def test_strong_root_summary(snapshot):
+    summary = an.root_inheritance(snapshot)["summary"]
+    strong = summary["strong_roots"]
+
+    assert strong["roots"] == 2  # a (8.0) and n (9.0); z (4.0) is not strong
+    assert strong["inherit_weak"] == 2
+    assert strong["inherit_weak_only_via_transitive"] == 0
+    assert summary["strong_roots/pypi"]["roots"] == 1
+    assert summary["strong_roots/npm"]["roots"] == 1
+
+
+def test_strong_root_that_inherits_only_through_transitive_dependencies(snapshot):
+    # Make b healthy so a's only weak dependency (d) sits two levels down.
+    snapshot["scorecards"]["github.com/o/b"]["score"] = 7.5
+    summary = an.root_inheritance(snapshot)["summary"]["strong_roots/pypi"]
+
+    assert summary["inherit_weak"] == 1
+    assert summary["inherit_weak_only_via_transitive"] == 1
+
+
+def test_shared_weak_dependencies_rank_by_blast_radius(snapshot):
+    q3 = an.shared_weak_dependencies(snapshot)
+    top = q3["top_package_versions"][0]
+
+    assert top["package"] == "pypi:d@1"
+    assert top["roots"] == 2  # a (transitively) and z (directly)
+    assert top["advisories"] == 1
+
+
+def test_weak_repository_reached_from_two_ecosystems(snapshot):
+    q3 = an.shared_weak_dependencies(snapshot)
+    cross = q3["cross_ecosystem_repositories"]
+
+    assert [r["repo"] for r in cross] == ["github.com/o/d"]
+    assert cross[0]["roots"] == 3
+    assert cross[0]["systems"] == ["npm", "pypi"]
+
+
+def test_coverage_reports_scored_share(snapshot):
+    cov = an.coverage(snapshot)
+
+    assert cov["pypi"]["package_versions"] == 6
+    assert cov["pypi"]["no_github_repo"] == 1
+    assert cov["pypi"]["scored"] == 5
+    assert cov["pypi"]["scored_share"] == round(5 / 6, 4)
+
+
+def test_thresholds_are_parameters(snapshot):
+    strict = an.analyze(snapshot, weak_below=7.0)["q2_inheritance"]["per_root"]
+    rows = {r["root"]: r for r in strict}
+    # With weak_below=7.0, c (6.0) is weak too.
+    assert rows["pypi:a@1"]["weak_direct"] == 2
