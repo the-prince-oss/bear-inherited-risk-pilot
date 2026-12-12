@@ -101,3 +101,15 @@ def test_thresholds_are_parameters(snapshot):
     rows = {r["root"]: r for r in strict}
     # With weak_below=7.0, c (6.0) is weak too.
     assert rows["pypi:a@1"]["weak_direct"] == 2
+
+
+def test_depth_breakdown_captures_transitive_risk(snapshot):
+    rows = an.depth_breakdown(snapshot)
+    pypi_rows = {r["cutoff"]: r for r in rows if r["scope"] == "pypi"}
+    # At d<=1, only pypi:z reaches d@1 (with GHSA-d); e@1 (unknown) is at depth 2.
+    assert pypi_rows["d<=1"]["roots_with_osv"] == 1
+    assert pypi_rows["d<=1"]["missing_scorecard"] == 0
+    # At d<=2, pypi:a also reaches d@1 (OSV) and e@1 (unknown) transitively.
+    assert pypi_rows["d<=2"]["roots_with_osv"] == 2
+    assert pypi_rows["d<=2"]["missing_scorecard"] == 1
+    assert pypi_rows["full"]["paths"] > pypi_rows["d<=1"]["paths"]

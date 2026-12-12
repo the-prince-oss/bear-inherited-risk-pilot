@@ -254,6 +254,75 @@ def shared_weak_dependencies(
     }
 
 
+# ------------------------------------------------------------------- depth
+
+
+def depth_breakdown(
+    snapshot: dict[str, Any], weak_below: float = WEAK_BELOW
+) -> list[dict[str, Any]]:
+    """Measure how max-depth cutoffs shift coverage, weak deps, and OSV hits (WG BEAR #73)."""
+    cutoffs: list[tuple[str, int | None]] = [
+        ("d<=1", 1),
+        ("d<=2", 2),
+        ("d<=3", 3),
+        ("d<=4", 4),
+        ("full", None),
+    ]
+    systems = sorted({r["system"] for r in snapshot["roots"]})
+    scopes: list[tuple[str, list[dict[str, Any]]]] = [("all", snapshot["roots"])] + [
+        (sys_name, [r for r in snapshot["roots"] if r["system"] == sys_name]) for sys_name in systems
+    ]
+    rows: list[dict[str, Any]] = []
+    for scope_name, roots in scopes:
+        for label, max_depth in cutoffs:
+            paths = 0
+            osv_hits = 0
+            seen_deps: set[str] = set()
+            unknown_deps: set[str] = set()
+            weak_deps: set[str] = set()
+            weak_no_osv: set[str] = set()
+            roots_with_weak: set[str] = set()
+            roots_with_osv: set[str] = set()
+            for root in roots:
+                for n in root["nodes"]:
+                    if n["relation"] == "SELF":
+                        continue
+                    depth = n.get("depth")
+                    if max_depth is not None and (depth is None or depth > max_depth):
+                        continue
+                    paths += 1
+                    key = n["key"]
+                    seen_deps.add(key)
+                    info = package_info(snapshot, key)
+                    if info["unknown"]:
+                        unknown_deps.add(key)
+                    elif is_weak(info, weak_below):
+                        weak_deps.add(key)
+                        roots_with_weak.add(root["id"])
+                        if not info["osv"]:
+                            weak_no_osv.add(key)
+                    if info["osv"]:
+                        osv_hits += 1
+                        roots_with_osv.add(root["id"])
+            rows.append(
+                {
+                    "scope": scope_name,
+                    "roots": len(roots),
+                    "cutoff": label,
+                    "paths": paths,
+                    "unique_deps": len(seen_deps),
+                    "missing_scorecard": len(unknown_deps),
+                    "missing_share": round(len(unknown_deps) / len(seen_deps), 4) if seen_deps else 0.0,
+                    "unique_weak": len(weak_deps),
+                    "weak_without_advisory": len(weak_no_osv),
+                    "roots_with_weak": len(roots_with_weak),
+                    "roots_with_osv": len(roots_with_osv),
+                    "osv_path_hits": osv_hits,
+                }
+            )
+    return rows
+
+
 # ------------------------------------------------------------------- coverage
 
 
@@ -282,4 +351,5 @@ def analyze(snapshot: dict[str, Any], weak_below: float = WEAK_BELOW, strong_fro
         "q1_failing_checks": failing_checks(snapshot, weak_below),
         "q2_inheritance": root_inheritance(snapshot, weak_below, strong_from),
         "q3_shared_weak": shared_weak_dependencies(snapshot, weak_below),
+        "depth_breakdown": depth_breakdown(snapshot, weak_below),
     }

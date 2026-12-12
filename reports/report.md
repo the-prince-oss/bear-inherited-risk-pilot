@@ -100,3 +100,23 @@ By source repository:
 | github.com/jridgewell/resolve-uri | 2.8 | 1 | 2 | npm |
 | github.com/lukeed/escalade | 2.9 | 1 | 2 | npm |
 | github.com/timothygu/generator-function | 3.1 | 1 | 2 | npm |
+
+## Depth stratification (how truncation shifts risk)
+
+| scope | cutoff | paths | unique deps | missing Scorecard | unique weak | weak w/o OSV | roots w/ weak | roots w/ OSV |
+|---|---|---|---|---|---|---|---|---|
+| all (14) | d<=1 | 117 | 115 | 17.4% | 27 | 27 | 9/14 | 1/14 |
+| all (14) | d<=2 | 287 | 272 | 36.8% | 70 | 70 | 9/14 | 1/14 |
+| all (14) | d<=3 | 403 | 376 | 36.4% | 116 | 116 | 10/14 | 2/14 |
+| all (14) | d<=4 | 551 | 504 | 35.5% | 170 | 170 | 10/14 | 2/14 |
+| all (14) | full | 642 | 556 | 33.5% | 201 | 201 | 10/14 | 2/14 |
+| npm (7) | d<=1 | 90 | 89 | 18.0% | 24 | 24 | 7/7 | 1/7 |
+| npm (7) | d<=2 | 253 | 242 | 39.7% | 65 | 65 | 7/7 | 1/7 |
+| npm (7) | d<=3 | 367 | 345 | 38.6% | 111 | 111 | 7/7 | 2/7 |
+| npm (7) | d<=4 | 515 | 473 | 37.0% | 165 | 165 | 7/7 | 2/7 |
+| npm (7) | full | 606 | 525 | 34.7% | 196 | 196 | 7/7 | 2/7 |
+| pypi (7) | d<=1 | 27 | 26 | 15.4% | 3 | 3 | 2/7 | 0/7 |
+| pypi (7) | d<=2 | 34 | 30 | 13.3% | 5 | 5 | 2/7 | 0/7 |
+| pypi (7) | d<=3 | 36 | 31 | 12.9% | 5 | 5 | 3/7 | 0/7 |
+| pypi (7) | d<=4 | 36 | 31 | 12.9% | 5 | 5 | 3/7 | 0/7 |
+| pypi (7) | full | 36 | 31 | 12.9% | 5 | 5 | 3/7 | 0/7 |

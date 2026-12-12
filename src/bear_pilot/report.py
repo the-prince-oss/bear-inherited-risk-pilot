@@ -115,4 +115,27 @@ def render(results: dict[str, Any]) -> str:
                 [[r["repo"], r["score"], r["roots"], ", ".join(r["systems"])] for r in q3["cross_ecosystem_repositories"]],
             )
         )
+
+    depth_rows = results.get("depth_breakdown", [])
+    if depth_rows:
+        out += ["", "## Depth stratification (how truncation shifts risk)", ""]
+        out.append(
+            _table(
+                ["scope", "cutoff", "paths", "unique deps", "missing Scorecard", "unique weak", "weak w/o OSV", "roots w/ weak", "roots w/ OSV"],
+                [
+                    [
+                        f"{r['scope']} ({r['roots']})",
+                        r["cutoff"],
+                        r["paths"],
+                        r["unique_deps"],
+                        _pct(r["missing_share"]),
+                        r["unique_weak"],
+                        r["weak_without_advisory"],
+                        f"{r['roots_with_weak']}/{r['roots']}",
+                        f"{r['roots_with_osv']}/{r['roots']}",
+                    ]
+                    for r in depth_rows
+                ],
+            )
+        )
     return "\n".join(out) + "\n"
