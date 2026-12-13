@@ -9,6 +9,7 @@ recorded as "no data" (see ossf/wg-bear#71).
 from __future__ import annotations
 
 import json
+import os
 import time
 import urllib.error
 import urllib.request
@@ -19,12 +20,18 @@ USER_AGENT = "bear-inherited-risk-pilot/0.1 (+https://github.com/the-prince-oss/
 DEPS_DEV = "https://api.deps.dev/v3"
 SCORECARD = "https://api.securityscorecards.dev"
 OSV = "https://api.osv.dev/v1"
+GITHUB_API = "https://api.github.com"
 
 OSV_ECOSYSTEM = {"pypi": "PyPI", "npm": "npm", "go": "Go"}
 
 
 class FetchError(RuntimeError):
     """A request failed for a reason other than 404, after retries."""
+
+    def __init__(self, message: str, *, code: int | None = None, rate_limited: bool = False) -> None:
+        super().__init__(message)
+        self.code = code
+        self.rate_limited = rate_limited
 
 
 class Fetcher:
@@ -33,8 +40,15 @@ class Fetcher:
         self.backoff = backoff
         self.timeout = timeout
 
-    def _send(self, req: urllib.request.Request) -> Any:
+    def _send(
+        self,
+        req: urllib.request.Request,
+        *,
+        retry_codes: tuple[int, ...] = (429, 500, 502, 503, 504),
+    ) -> Any:
         last: Exception | None = None
+        last_code: int | None = None
+        last_rate_limited = False
         for attempt in range(self.retries + 1):
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as resp:
@@ -43,15 +57,30 @@ class Fetcher:
                 if exc.code == 404:
                     return None
                 last = exc
-                if exc.code not in (429, 500, 502, 503, 504):
+                last_code = exc.code
+                remaining = exc.headers.get("X-RateLimit-Remaining") if exc.headers else None
+                last_rate_limited = exc.code == 429 or (exc.code == 403 and remaining == "0")
+                if exc.code not in retry_codes:
                     break
             except (urllib.error.URLError, TimeoutError, ConnectionError, json.JSONDecodeError) as exc:
                 last = exc
+                last_code = None
+                last_rate_limited = False
             time.sleep(self.backoff**attempt)
-        raise FetchError(f"{req.full_url}: {last}")
+        raise FetchError(f"{req.full_url}: {last}", code=last_code, rate_limited=last_rate_limited)
+
+    def request(
+        self,
+        url: str,
+        *,
+        headers: dict[str, str] | None = None,
+        retry_codes: tuple[int, ...] = (429, 500, 502, 503, 504),
+    ) -> Any:
+        merged_headers = {"User-Agent": USER_AGENT, **(headers or {})}
+        return self._send(urllib.request.Request(url, headers=merged_headers), retry_codes=retry_codes)
 
     def get(self, url: str) -> Any:
-        return self._send(urllib.request.Request(url, headers={"User-Agent": USER_AGENT}))
+        return self.request(url)
 
     def post(self, url: str, body: dict[str, Any]) -> Any:
         data = json.dumps(body).encode("utf-8")
@@ -99,29 +128,136 @@ def dependency_graph(f: Fetcher, system: str, name: str, version: str) -> dict[s
     return {"nodes": nodes, "edges": edges}
 
 
-def normalize_repo(project_id: str) -> str | None:
-    pid = project_id.strip().lower()
-    if not pid.startswith("github.com/"):
+def parse_github_repo(project_id: str) -> tuple[str, str] | None:
+    """Return ``(canonical_lowercase, raw_cased)`` for a GitHub project ID, or ``None``."""
+    pid = project_id.strip()
+    if not pid.lower().startswith("github.com/"):
         return None
     parts = pid.split("/")
-    if len(parts) < 3 or not parts[1] or not parts[2]:
+    if len(parts) != 3 or not parts[1] or not parts[2]:
         return None
-    repo = parts[2][:-4] if parts[2].endswith(".git") else parts[2]
-    return f"github.com/{parts[1]}/{repo}"
+    owner = parts[1]
+    repo = parts[2][:-4] if parts[2].lower().endswith(".git") else parts[2]
+    if not repo:
+        return None
+    raw = f"github.com/{owner}/{repo}"
+    return raw.lower(), raw
 
 
-def source_repo(f: Fetcher, system: str, name: str, version: str) -> str | None:
-    """The GitHub repository deps.dev links to this version, or None."""
+def normalize_repo(project_id: str) -> str | None:
+    parsed = parse_github_repo(project_id)
+    return parsed[0] if parsed else None
+
+
+def source_repo_pair(f: Fetcher, system: str, name: str, version: str) -> tuple[str, str] | None:
+    """Return ``(canonical_lowercase, raw_cased)`` for the GitHub repository deps.dev links to this version."""
     data = f.get(f"{_pkg_url(system, name)}/versions/{quote(version, safe='')}")
     if not data:
         return None
     related = data.get("relatedProjects") or []
     ordered = sorted(related, key=lambda r: r.get("relationType") != "SOURCE_REPO")
     for r in ordered:
-        repo = normalize_repo((r.get("projectKey") or {}).get("id", ""))
-        if repo:
-            return repo
+        parsed = parse_github_repo((r.get("projectKey") or {}).get("id", ""))
+        if parsed:
+            return parsed
     return None
+
+
+def source_repo(f: Fetcher, system: str, name: str, version: str) -> str | None:
+    """The canonical lowercase GitHub repository deps.dev links to this version, or None."""
+    parsed = source_repo_pair(f, system, name, version)
+    return parsed[0] if parsed else None
+
+
+# ----------------------------------------------------------------------- GitHub
+
+
+def resolve_github_token(token: str | None = None) -> str:
+    raw = token if token is not None else (os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or "")
+    return raw.strip()
+
+
+def github_repo_info(f: Fetcher, canonical_repo: str, token: str | None = None) -> dict[str, Any]:
+    """Resolve canonical GitHub ``full_name`` and relation without overwriting the deps.dev key."""
+    parsed = parse_github_repo(canonical_repo)
+    if not parsed:
+        return {
+            "github_api_status": "error",
+            "github_full_name": None,
+            "identity_relation": "unknown",
+            "github_error": "invalid_canonical_repo",
+        }
+    canonical = parsed[0]
+    resolved_token = resolve_github_token(token)
+    if not resolved_token:
+        return {
+            "github_api_status": "skipped_no_token",
+            "github_full_name": None,
+            "identity_relation": "unknown",
+        }
+
+    owner_repo = canonical.removeprefix("github.com/")
+    url = f"{GITHUB_API}/repos/{owner_repo}"
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {resolved_token}",
+    }
+    try:
+        if hasattr(f, "request"):
+            data = f.request(url, headers=headers, retry_codes=(500, 502, 503, 504))
+        else:
+            data = f.get(url)
+    except FetchError as exc:
+        if exc.rate_limited or exc.code == 429:
+            return {
+                "github_api_status": "rate_limited",
+                "github_full_name": None,
+                "identity_relation": "unknown",
+                "github_error": str(exc)[:200],
+            }
+        if exc.code == 403:
+            return {
+                "github_api_status": "forbidden",
+                "github_full_name": None,
+                "identity_relation": "unknown",
+                "github_error": str(exc)[:200],
+            }
+        return {
+            "github_api_status": "error",
+            "github_full_name": None,
+            "identity_relation": "unknown",
+            "github_error": str(exc)[:200],
+        }
+
+    if data is None:
+        return {
+            "github_api_status": "not_found",
+            "github_full_name": None,
+            "identity_relation": "unknown",
+        }
+
+    full_name = data.get("full_name") if isinstance(data, dict) else None
+    parsed_fn = parse_github_repo(f"github.com/{full_name}") if isinstance(full_name, str) else None
+    if not parsed_fn or parsed_fn[1].removeprefix("github.com/") != full_name:
+        return {
+            "github_api_status": "error",
+            "github_full_name": None,
+            "identity_relation": "unknown",
+            "github_error": "invalid_full_name",
+        }
+
+    fn_canon, fn_raw = parsed_fn
+    if fn_raw == canonical:
+        relation = "unchanged"
+    elif fn_canon == canonical:
+        relation = "casing_only"
+    else:
+        relation = "transferred"
+    return {
+        "github_api_status": "ok",
+        "github_full_name": fn_raw,
+        "identity_relation": relation,
+    }
 
 
 # -------------------------------------------------------------------- scorecard

@@ -29,6 +29,37 @@ def test_normalize_repo():
     assert clients.normalize_repo("github.com/onlyowner") is None
 
 
+def test_parse_github_repo_preserves_casing_and_rejects_invalid():
+    assert clients.parse_github_repo("github.com/Microsoft/tslib") == (
+        "github.com/microsoft/tslib",
+        "github.com/Microsoft/tslib",
+    )
+    assert clients.parse_github_repo("GitHub.com/Microsoft/tslib.git") == (
+        "github.com/microsoft/tslib",
+        "github.com/Microsoft/tslib",
+    )
+    # When deps.dev already returns lowercase, raw equals canonical without inventing casing.
+    assert clients.parse_github_repo("github.com/qix-/color-convert") == (
+        "github.com/qix-/color-convert",
+        "github.com/qix-/color-convert",
+    )
+    assert clients.parse_github_repo("github.com/linusu/buffer-from") == (
+        "github.com/linusu/buffer-from",
+        "github.com/linusu/buffer-from",
+    )
+    for bad in (
+        "",
+        "   ",
+        "gitlab.com/o/r",
+        "github.com/onlyowner",
+        "github.com//repo",
+        "github.com/o/.git",
+        "github.com/Microsoft/tslib/extra",
+        "github.com/Microsoft/tslib/",
+    ):
+        assert clients.parse_github_repo(bad) is None
+
+
 def test_default_version_prefers_flagged_default():
     f = FakeFetcher(
         {
@@ -83,6 +114,30 @@ def test_source_repo_prefers_source_repo_relation():
         }
     )
     assert clients.source_repo(f, "pypi", "x", "1") == "github.com/real/repo"
+    assert clients.source_repo_pair(f, "pypi", "x", "1") == (
+        "github.com/real/repo",
+        "github.com/Real/Repo",
+    )
+
+
+def test_source_repo_pair_and_scorecard_lookup_preserve_casing():
+    ver_url = f"{clients.DEPS_DEV}/systems/npm/packages/tslib/versions/2.9.1"
+    sc_url = f"{clients.SCORECARD}/projects/github.com/Microsoft/tslib"
+    f = FakeFetcher(
+        {
+            ver_url: {
+                "relatedProjects": [
+                    {"projectKey": {"id": "github.com/Microsoft/tslib"}, "relationType": "SOURCE_REPO"}
+                ]
+            },
+            sc_url: {"score": 8.1, "date": "2026-12-01", "checks": [{"name": "Code-Review", "score": 9}]},
+        }
+    )
+    pair = clients.source_repo_pair(f, "npm", "tslib", "2.9.1")
+    assert pair == ("github.com/microsoft/tslib", "github.com/Microsoft/tslib")
+    card = clients.scorecard(f, pair[1])
+    assert card == {"score": 8.1, "date": "2026-12-01", "checks": {"Code-Review": 9}}
+    assert f.get_calls[-1] == sc_url
 
 
 def test_source_repo_none_when_no_github_project():
@@ -146,8 +201,89 @@ class _Resp:
         return False
 
 
-def _http_error(code):
-    return urllib.error.HTTPError("http://x", code, "err", {}, io.BytesIO(b""))
+def _http_error(code, headers=None):
+    return urllib.error.HTTPError("http://x", code, "err", headers or {}, io.BytesIO(b""))
+
+
+def test_github_repo_info_handles_unchanged_casing_transfer_and_missing_token(monkeypatch):
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    monkeypatch.delenv("GH_TOKEN", raising=False)
+    f = FakeFetcher(
+        {
+            f"{clients.GITHUB_API}/repos/microsoft/tslib": {"full_name": "microsoft/tslib"},
+            f"{clients.GITHUB_API}/repos/qix-/color-convert": {"full_name": "Qix-/color-convert"},
+            f"{clients.GITHUB_API}/repos/gozala/events": {"full_name": "browserify/events"},
+        }
+    )
+
+    assert clients.github_repo_info(f, "github.com/microsoft/tslib") == {
+        "github_api_status": "skipped_no_token",
+        "github_full_name": None,
+        "identity_relation": "unknown",
+    }
+    assert f.get_calls == []
+
+    monkeypatch.setenv("GH_TOKEN", "gh-secret-token")
+    assert clients.github_repo_info(f, "github.com/microsoft/tslib") == {
+        "github_api_status": "ok",
+        "github_full_name": "github.com/microsoft/tslib",
+        "identity_relation": "unchanged",
+    }
+    assert clients.github_repo_info(f, "github.com/qix-/color-convert") == {
+        "github_api_status": "ok",
+        "github_full_name": "github.com/Qix-/color-convert",
+        "identity_relation": "casing_only",
+    }
+    assert clients.github_repo_info(f, "github.com/gozala/events") == {
+        "github_api_status": "ok",
+        "github_full_name": "github.com/browserify/events",
+        "identity_relation": "transferred",
+    }
+
+
+def test_github_repo_info_handles_404_403_429_and_network_errors(monkeypatch):
+    # 404 -> not_found
+    f_404 = FakeFetcher({})
+    assert clients.github_repo_info(f_404, "github.com/o/missing", token="t") == {
+        "github_api_status": "not_found",
+        "github_full_name": None,
+        "identity_relation": "unknown",
+    }
+
+    # Real Fetcher: 429 must NOT retry; 403 w/ remaining=0 -> rate_limited; 403 otherwise -> forbidden; 500 -> error
+    attempts = {"n": 0}
+
+    def run_http(code, headers=None, exc_to_raise=None):
+        attempts["n"] = 0
+
+        def fake_urlopen(req, timeout):
+            attempts["n"] += 1
+            if exc_to_raise:
+                raise exc_to_raise
+            raise _http_error(code, headers=headers)
+
+        monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+        return clients.github_repo_info(Fetcher(retries=3, backoff=0), "github.com/o/r", token="secret-tok")
+
+    res_429 = run_http(429)
+    assert res_429["github_api_status"] == "rate_limited"
+    assert attempts["n"] == 1
+    assert "secret-tok" not in json.dumps(res_429)
+
+    res_403_rl = run_http(403, headers={"X-RateLimit-Remaining": "0"})
+    assert res_403_rl["github_api_status"] == "rate_limited"
+    assert attempts["n"] == 1
+
+    res_403_fb = run_http(403, headers={"X-RateLimit-Remaining": "4999"})
+    assert res_403_fb["github_api_status"] == "forbidden"
+    assert attempts["n"] == 1
+
+    res_500 = run_http(500)
+    assert res_500["github_api_status"] == "error"
+    assert attempts["n"] == 4
+
+    res_net = run_http(0, exc_to_raise=urllib.error.URLError("dns failed"))
+    assert res_net["github_api_status"] == "error"
 
 
 def test_fetcher_maps_404_to_none(monkeypatch):

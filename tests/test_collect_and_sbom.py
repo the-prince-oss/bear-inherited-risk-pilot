@@ -79,6 +79,290 @@ def test_collect_skips_roots_that_do_not_resolve():
     assert snap["meta"]["skipped_roots"][0]["name"] == "ghost"
 
 
+def test_collect_preserves_cased_scorecard_lookup_and_deduplicates_mixed_case():
+    gets = {
+        f"{DEPS}/systems/npm/packages/app/versions/1.0.0": {
+            "relatedProjects": [{"projectKey": {"id": "github.com/o/app"}, "relationType": "SOURCE_REPO"}]
+        },
+        f"{DEPS}/systems/npm/packages/app": {"versions": [{"versionKey": {"version": "1.0.0"}, "isDefault": True}]},
+        _graph_url("npm", "app", "1.0.0"): {
+            "nodes": [
+                {"versionKey": {"system": "NPM", "name": "app", "version": "1.0.0"}, "relation": "SELF"},
+                {"versionKey": {"system": "NPM", "name": "tslib", "version": "2.8.1"}, "relation": "DIRECT"},
+                {"versionKey": {"system": "NPM", "name": "tslib", "version": "2.9.1"}, "relation": "INDIRECT"},
+                {"versionKey": {"system": "NPM", "name": "color-convert", "version": "2.0.1"}, "relation": "DIRECT"},
+                {"versionKey": {"system": "NPM", "name": "buffer-from", "version": "1.1.2"}, "relation": "DIRECT"},
+            ],
+            "edges": [
+                {"fromNode": 0, "toNode": 1},
+                {"fromNode": 0, "toNode": 2},
+                {"fromNode": 0, "toNode": 3},
+                {"fromNode": 0, "toNode": 4},
+            ],
+        },
+        # Mixed-case vs lowercase across two versions of tslib -> must deduplicate to 1 cased lookup
+        f"{DEPS}/systems/npm/packages/tslib/versions/2.8.1": {
+            "relatedProjects": [{"projectKey": {"id": "github.com/microsoft/tslib"}, "relationType": "SOURCE_REPO"}]
+        },
+        f"{DEPS}/systems/npm/packages/tslib/versions/2.9.1": {
+            "relatedProjects": [{"projectKey": {"id": "github.com/Microsoft/tslib"}, "relationType": "SOURCE_REPO"}]
+        },
+        # When deps.dev returns lowercase, collect keeps lowercase without inventing casing
+        f"{DEPS}/systems/npm/packages/color-convert/versions/2.0.1": {
+            "relatedProjects": [{"projectKey": {"id": "github.com/qix-/color-convert"}, "relationType": "SOURCE_REPO"}]
+        },
+        f"{DEPS}/systems/npm/packages/buffer-from/versions/1.1.2": {
+            "relatedProjects": [{"projectKey": {"id": "github.com/linusu/buffer-from"}, "relationType": "SOURCE_REPO"}]
+        },
+        f"{clients.SCORECARD}/projects/github.com/o/app": {"score": 7.5, "date": "2026-12-01", "checks": []},
+        f"{clients.SCORECARD}/projects/github.com/Microsoft/tslib": {"score": 8.1, "date": "2026-12-01", "checks": []},
+        f"{clients.SCORECARD}/projects/github.com/qix-/color-convert": {"score": 4.4, "date": "2022-08-15", "checks": []},
+        f"{clients.SCORECARD}/projects/github.com/linusu/buffer-from": {"score": 4.8, "date": "2022-08-15", "checks": []},
+    }
+    f = FakeFetcher(gets, post_fn=lambda url, body: {"results": [{} for _ in body["queries"]]})
+    snap = collect_snapshot(f, [("npm", "app")], workers=1, now=None)
+
+    assert snap["packages"]["npm:tslib@2.8.1"]["repo"] == "github.com/microsoft/tslib"
+    assert snap["packages"]["npm:tslib@2.9.1"]["repo"] == "github.com/microsoft/tslib"
+    assert snap["packages"]["npm:tslib@2.9.1"]["raw_repo"] == "github.com/Microsoft/tslib"
+
+    tslib_card = snap["scorecards"]["github.com/microsoft/tslib"]
+    assert tslib_card["score"] == 8.1
+    assert tslib_card["queried_repo"] == "github.com/Microsoft/tslib"
+    assert tslib_card["canonical_fallback"] is False
+
+    # Lowercase deps.dev responses stay lowercase and are not flagged as canonical_fallback
+    assert snap["scorecards"]["github.com/qix-/color-convert"]["queried_repo"] == "github.com/qix-/color-convert"
+    assert snap["scorecards"]["github.com/qix-/color-convert"]["canonical_fallback"] is False
+    assert snap["scorecards"]["github.com/linusu/buffer-from"]["queried_repo"] == "github.com/linusu/buffer-from"
+
+    scorecard_calls = [u for u in f.get_calls if u.startswith(clients.SCORECARD)]
+    assert scorecard_calls.count(f"{clients.SCORECARD}/projects/github.com/Microsoft/tslib") == 1
+    assert f"{clients.SCORECARD}/projects/github.com/microsoft/tslib" not in scorecard_calls
+
+
+def test_collect_explicit_canonical_fallback_and_error_cases():
+    def run_case(scorecard_responses, fail_urls=None):
+        gets = {
+            f"{DEPS}/systems/npm/packages/app": {"versions": [{"versionKey": {"version": "1.0.0"}, "isDefault": True}]},
+            _graph_url("npm", "app", "1.0.0"): {
+                "nodes": [
+                    {"versionKey": {"system": "NPM", "name": "app", "version": "1.0.0"}, "relation": "SELF"},
+                    {"versionKey": {"system": "NPM", "name": "tslib", "version": "2.9.1"}, "relation": "DIRECT"},
+                ],
+                "edges": [{"fromNode": 0, "toNode": 1}],
+            },
+            f"{DEPS}/systems/npm/packages/app/versions/1.0.0": {"relatedProjects": []},
+            f"{DEPS}/systems/npm/packages/tslib/versions/2.9.1": {
+                "relatedProjects": [{"projectKey": {"id": "github.com/Microsoft/tslib"}, "relationType": "SOURCE_REPO"}]
+            },
+            **scorecard_responses,
+        }
+
+        class CaseFetcher(FakeFetcher):
+            def get(self, url):
+                if fail_urls and url in fail_urls:
+                    raise FetchError("boom")
+                return super().get(url)
+
+        return collect_snapshot(
+            CaseFetcher(gets, post_fn=lambda url, body: {"results": [{}, {}]}),
+            [("npm", "app")],
+            workers=1,
+            now=None,
+        )
+
+    # 1. Cased 404 -> explicit canonical fallback succeeds
+    snap_fb = run_case({f"{clients.SCORECARD}/projects/github.com/microsoft/tslib": {"score": 5.5, "date": "2022-08-15", "checks": []}})
+    card_fb = snap_fb["scorecards"]["github.com/microsoft/tslib"]
+    assert card_fb["status"] == "ok"
+    assert card_fb["score"] == 5.5
+    assert card_fb["queried_repo"] == "github.com/microsoft/tslib"
+    assert card_fb["primary_queried_repo"] == "github.com/Microsoft/tslib"
+    assert card_fb["canonical_fallback"] is True
+
+    # 2. Both cased and canonical 404 -> not_found with explicit fallback metadata
+    snap_404 = run_case({})
+    assert snap_404["scorecards"]["github.com/microsoft/tslib"] == {
+        "status": "not_found",
+        "queried_repo": "github.com/microsoft/tslib",
+        "primary_queried_repo": "github.com/Microsoft/tslib",
+        "canonical_fallback": True,
+        "github_api_status": "skipped_no_token",
+        "github_full_name": None,
+        "identity_relation": "unknown",
+        "casing_source": "deps_dev_raw",
+    }
+
+    # 3. Primary FetchError -> error without fallback
+    snap_err = run_case({}, fail_urls={f"{clients.SCORECARD}/projects/github.com/Microsoft/tslib"})
+    assert snap_err["scorecards"]["github.com/microsoft/tslib"]["status"] == "error"
+    assert snap_err["scorecards"]["github.com/microsoft/tslib"]["queried_repo"] == "github.com/Microsoft/tslib"
+    assert snap_err["scorecards"]["github.com/microsoft/tslib"]["canonical_fallback"] is False
+
+    # 4. Primary 404 + fallback FetchError -> error with canonical_fallback=True
+    snap_fb_err = run_case({}, fail_urls={f"{clients.SCORECARD}/projects/github.com/microsoft/tslib"})
+    assert snap_fb_err["scorecards"]["github.com/microsoft/tslib"]["status"] == "error"
+    assert snap_fb_err["scorecards"]["github.com/microsoft/tslib"]["queried_repo"] == "github.com/microsoft/tslib"
+    assert snap_fb_err["scorecards"]["github.com/microsoft/tslib"]["primary_queried_repo"] == "github.com/Microsoft/tslib"
+    assert snap_fb_err["scorecards"]["github.com/microsoft/tslib"]["canonical_fallback"] is True
+
+
+def test_collect_provenance_fields_cannot_be_overwritten_by_scorecard_payload(monkeypatch):
+    def fake_scorecard(fetcher, repo):
+        if repo == "github.com/Microsoft/tslib":
+            return None
+        return {
+            "score": 5.5,
+            "date": "2022-08-15",
+            "checks": {},
+            "status": "spoofed",
+            "queried_repo": "github.com/evil/spoofed",
+            "primary_queried_repo": "github.com/evil/primary",
+            "canonical_fallback": False,
+        }
+
+    monkeypatch.setattr(clients, "scorecard", fake_scorecard)
+    gets = {
+        f"{DEPS}/systems/npm/packages/app": {"versions": [{"versionKey": {"version": "1.0.0"}, "isDefault": True}]},
+        _graph_url("npm", "app", "1.0.0"): {
+            "nodes": [
+                {"versionKey": {"system": "NPM", "name": "app", "version": "1.0.0"}, "relation": "SELF"},
+                {"versionKey": {"system": "NPM", "name": "tslib", "version": "2.9.1"}, "relation": "DIRECT"},
+            ],
+            "edges": [{"fromNode": 0, "toNode": 1}],
+        },
+        f"{DEPS}/systems/npm/packages/app/versions/1.0.0": {
+            "relatedProjects": [{"projectKey": {"id": "github.com/o/app"}, "relationType": "SOURCE_REPO"}]
+        },
+        f"{DEPS}/systems/npm/packages/tslib/versions/2.9.1": {
+            "relatedProjects": [{"projectKey": {"id": "github.com/Microsoft/tslib"}, "relationType": "SOURCE_REPO"}]
+        },
+    }
+    snap = collect_snapshot(
+        FakeFetcher(gets, post_fn=lambda url, body: {"results": [{}, {}]}),
+        [("npm", "app")],
+        workers=1,
+        now=None,
+    )
+
+    app_card = snap["scorecards"]["github.com/o/app"]
+    assert app_card["status"] == "ok"
+    assert app_card["queried_repo"] == "github.com/o/app"
+    assert app_card["canonical_fallback"] is False
+
+    tslib_card = snap["scorecards"]["github.com/microsoft/tslib"]
+    assert tslib_card["status"] == "ok"
+    assert tslib_card["queried_repo"] == "github.com/microsoft/tslib"
+    assert tslib_card["primary_queried_repo"] == "github.com/Microsoft/tslib"
+    assert tslib_card["canonical_fallback"] is True
+
+
+def test_collect_with_github_api_recovery_transfers_dedup_and_errors():
+    gets = {
+        f"{DEPS}/systems/npm/packages/app": {"versions": [{"versionKey": {"version": "1.0.0"}, "isDefault": True}]},
+        _graph_url("npm", "app", "1.0.0"): {
+            "nodes": [
+                {"versionKey": {"system": "NPM", "name": "app", "version": "1.0.0"}, "relation": "SELF"},
+                {"versionKey": {"system": "NPM", "name": "color-convert", "version": "2.0.1"}, "relation": "DIRECT"},
+                {"versionKey": {"system": "NPM", "name": "color-convert", "version": "3.1.3"}, "relation": "INDIRECT"},
+                {"versionKey": {"system": "NPM", "name": "events", "version": "3.3.0"}, "relation": "DIRECT"},
+                {"versionKey": {"system": "NPM", "name": "ghost-gh", "version": "1.0.0"}, "relation": "DIRECT"},
+                {"versionKey": {"system": "NPM", "name": "rl-gh", "version": "1.0.0"}, "relation": "DIRECT"},
+                {"versionKey": {"system": "NPM", "name": "fb-gh", "version": "1.0.0"}, "relation": "DIRECT"},
+            ],
+            "edges": [{"fromNode": 0, "toNode": i} for i in range(1, 7)],
+        },
+        f"{DEPS}/systems/npm/packages/app/versions/1.0.0": {
+            "relatedProjects": [{"projectKey": {"id": "github.com/o/app"}, "relationType": "SOURCE_REPO"}]
+        },
+        f"{DEPS}/systems/npm/packages/color-convert/versions/2.0.1": {
+            "relatedProjects": [{"projectKey": {"id": "github.com/qix-/color-convert"}, "relationType": "SOURCE_REPO"}]
+        },
+        f"{DEPS}/systems/npm/packages/color-convert/versions/3.1.3": {
+            "relatedProjects": [{"projectKey": {"id": "github.com/qix-/color-convert"}, "relationType": "SOURCE_REPO"}]
+        },
+        f"{DEPS}/systems/npm/packages/events/versions/3.3.0": {
+            "relatedProjects": [{"projectKey": {"id": "github.com/gozala/events"}, "relationType": "SOURCE_REPO"}]
+        },
+        f"{DEPS}/systems/npm/packages/ghost-gh/versions/1.0.0": {
+            "relatedProjects": [{"projectKey": {"id": "github.com/o/ghost-gh"}, "relationType": "SOURCE_REPO"}]
+        },
+        f"{DEPS}/systems/npm/packages/rl-gh/versions/1.0.0": {
+            "relatedProjects": [{"projectKey": {"id": "github.com/o/rl-gh"}, "relationType": "SOURCE_REPO"}]
+        },
+        f"{DEPS}/systems/npm/packages/fb-gh/versions/1.0.0": {
+            "relatedProjects": [{"projectKey": {"id": "github.com/o/fb-gh"}, "relationType": "SOURCE_REPO"}]
+        },
+        # GitHub API responses
+        f"{clients.GITHUB_API}/repos/o/app": {"full_name": "o/app"},
+        f"{clients.GITHUB_API}/repos/qix-/color-convert": {"full_name": "Qix-/color-convert"},
+        f"{clients.GITHUB_API}/repos/gozala/events": {"full_name": "browserify/events"},
+        f"{clients.GITHUB_API}/repos/o/fb-gh": {"full_name": "O/fb-gh"},
+        # Scorecard responses
+        f"{clients.SCORECARD}/projects/github.com/o/app": {"score": 7.5, "date": "2026-12-01", "checks": []},
+        f"{clients.SCORECARD}/projects/github.com/Qix-/color-convert": {"score": 3.3, "date": "2026-11-30", "checks": []},
+        f"{clients.SCORECARD}/projects/github.com/browserify/events": {"score": 3.5, "date": "2026-11-30", "checks": []},
+        f"{clients.SCORECARD}/projects/github.com/o/rl-gh": {"score": 6.0, "date": "2026-12-01", "checks": []},
+        # fb-gh: recovered O/fb-gh returns Scorecard 404 -> falls back to canonical o/fb-gh
+        f"{clients.SCORECARD}/projects/github.com/o/fb-gh": {"score": 4.1, "date": "2022-08-15", "checks": []},
+    }
+
+    class GHWorld(FakeFetcher):
+        def get(self, url):
+            if url == f"{clients.GITHUB_API}/repos/o/rl-gh":
+                raise FetchError("rate limit", code=429, rate_limited=True)
+            return super().get(url)
+
+    f = GHWorld(gets, post_fn=lambda url, body: {"results": [{} for _ in body["queries"]]})
+    snap = collect_snapshot(f, [("npm", "app")], workers=1, now=None, github_token="tok")
+
+    # Deduplication: only 1 GitHub API call for color-convert despite 2 versions
+    gh_calls = [u for u in f.get_calls if u.startswith(clients.GITHUB_API)]
+    assert gh_calls.count(f"{clients.GITHUB_API}/repos/qix-/color-convert") == 1
+
+    # Casing-only recovery
+    cc = snap["scorecards"]["github.com/qix-/color-convert"]
+    assert cc["status"] == "ok" and cc["score"] == 3.3
+    assert cc["github_api_status"] == "ok"
+    assert cc["github_full_name"] == "github.com/Qix-/color-convert"
+    assert cc["identity_relation"] == "casing_only"
+    assert cc["casing_source"] == "github_api"
+    assert cc["queried_repo"] == "github.com/Qix-/color-convert"
+    assert cc["canonical_fallback"] is False
+
+    # Repository transfer preserves canonical key
+    ev = snap["scorecards"]["github.com/gozala/events"]
+    assert snap["packages"]["npm:events@3.3.0"]["repo"] == "github.com/gozala/events"
+    assert ev["status"] == "ok" and ev["score"] == 3.5
+    assert ev["github_full_name"] == "github.com/browserify/events"
+    assert ev["identity_relation"] == "transferred"
+    assert ev["queried_repo"] == "github.com/browserify/events"
+    assert ev["canonical_fallback"] is False
+
+    # GitHub 404 does NOT set canonical_fallback=True
+    gh404 = snap["scorecards"]["github.com/o/ghost-gh"]
+    assert gh404["github_api_status"] == "not_found"
+    assert gh404["status"] == "not_found"
+    assert gh404["canonical_fallback"] is False
+    assert gh404["casing_source"] == "deps_dev_canonical"
+
+    # GitHub 429 records rate_limited and queries deps_dev_canonical
+    rl = snap["scorecards"]["github.com/o/rl-gh"]
+    assert rl["github_api_status"] == "rate_limited"
+    assert rl["status"] == "ok" and rl["score"] == 6.0
+    assert rl["canonical_fallback"] is False
+
+    # Scorecard 404 on recovered casing -> explicit canonical fallback
+    fb = snap["scorecards"]["github.com/o/fb-gh"]
+    assert fb["github_api_status"] == "ok"
+    assert fb["github_full_name"] == "github.com/O/fb-gh"
+    assert fb["status"] == "ok" and fb["score"] == 4.1
+    assert fb["primary_queried_repo"] == "github.com/O/fb-gh"
+    assert fb["queried_repo"] == "github.com/o/fb-gh"
+    assert fb["canonical_fallback"] is True
+
+
 def test_snapshot_is_json_serializable():
     json.dumps(collect_snapshot(_fake_world(), [("pypi", "root")]))
 

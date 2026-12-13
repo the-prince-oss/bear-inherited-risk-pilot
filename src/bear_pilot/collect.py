@@ -45,6 +45,7 @@ def collect_snapshot(
     workers: int = 8,
     log: Callable[[str], None] | None = None,
     now: dt.datetime | None = None,
+    github_token: str | None = None,
 ) -> dict[str, Any]:
     log = log or (lambda _m: None)
     stamp = (now or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -95,26 +96,111 @@ def collect_snapshot(
     def meta(key: str) -> dict[str, Any]:
         system, name, version = unique[key]
         try:
-            repo = clients.source_repo(fetcher, system, name, version)
+            pair = clients.source_repo_pair(fetcher, system, name, version)
         except FetchError as exc:
-            return {"repo": None, "repo_status": "error", "repo_error": str(exc)[:200]}
-        return {"repo": repo, "repo_status": "ok" if repo else "none"}
+            return {"repo": None, "raw_repo": None, "repo_status": "error", "repo_error": str(exc)[:200]}
+        if not pair:
+            return {"repo": None, "raw_repo": None, "repo_status": "none"}
+        canonical, raw = pair
+        return {"repo": canonical, "raw_repo": raw, "repo_status": "ok"}
 
     packages: dict[str, dict[str, Any]] = dict(zip(keys, _pmap(meta, keys, workers)))
 
-    repos = sorted({p["repo"] for p in packages.values() if p["repo"]})
+    repo_candidates: dict[str, set[str]] = {}
+    for p in packages.values():
+        canonical = p["repo"]
+        if not canonical:
+            continue
+        candidates = repo_candidates.setdefault(canonical, set())
+        raw = p.get("raw_repo")
+        parsed = clients.parse_github_repo(raw) if isinstance(raw, str) else None
+        if parsed and parsed[0] == canonical:
+            candidates.add(parsed[1])
+        else:
+            candidates.add(canonical)
+
+    repos = sorted(repo_candidates)
+    # Prefer mixed-case raw_repo deterministically when multiple package versions share one canonical repo.
+    deps_lookup_repos = [
+        min(repo_candidates[c], key=lambda cand: (cand == c, cand))
+        for c in repos
+    ]
     log(f"{len(repos)} unique GitHub repositories")
 
-    def card(repo: str) -> dict[str, Any]:
-        try:
-            data = clients.scorecard(fetcher, repo)
-        except FetchError as exc:
-            return {"status": "error", "error": str(exc)[:200]}
-        if data is None:
-            return {"status": "not_found"}
-        return {"status": "ok", **data}
+    gh_infos = _pmap(lambda c: clients.github_repo_info(fetcher, c, token=github_token), repos, workers)
 
-    scorecards: dict[str, dict[str, Any]] = dict(zip(repos, _pmap(card, repos, workers)))
+    def card(item: tuple[str, str, dict[str, Any]]) -> dict[str, Any]:
+        canonical, deps_lookup_repo, gh_info = item
+        gh_status = gh_info["github_api_status"]
+        gh_full_name = gh_info.get("github_full_name")
+        if gh_status == "ok" and gh_full_name:
+            primary_repo = gh_full_name
+            casing_source = "github_api"
+        else:
+            primary_repo = deps_lookup_repo
+            casing_source = "deps_dev_raw" if deps_lookup_repo != canonical else "deps_dev_canonical"
+
+        prov: dict[str, Any] = {
+            "github_api_status": gh_status,
+            "github_full_name": gh_full_name,
+            "identity_relation": gh_info.get("identity_relation", "unknown"),
+            "casing_source": casing_source,
+            "queried_repo": primary_repo,
+            "canonical_fallback": False,
+        }
+        if "github_error" in gh_info:
+            prov["github_error"] = gh_info["github_error"]
+
+        try:
+            data = clients.scorecard(fetcher, primary_repo)
+        except FetchError as exc:
+            return {
+                **prov,
+                "status": "error",
+                "error": str(exc)[:200],
+            }
+        if data is not None:
+            return {
+                **data,
+                **prov,
+                "status": "ok",
+            }
+        if primary_repo != canonical:
+            try:
+                fallback_data = clients.scorecard(fetcher, canonical)
+            except FetchError as exc:
+                return {
+                    **prov,
+                    "status": "error",
+                    "error": str(exc)[:200],
+                    "queried_repo": canonical,
+                    "primary_queried_repo": primary_repo,
+                    "canonical_fallback": True,
+                }
+            if fallback_data is not None:
+                return {
+                    **fallback_data,
+                    **prov,
+                    "status": "ok",
+                    "queried_repo": canonical,
+                    "primary_queried_repo": primary_repo,
+                    "canonical_fallback": True,
+                }
+            return {
+                **prov,
+                "status": "not_found",
+                "queried_repo": canonical,
+                "primary_queried_repo": primary_repo,
+                "canonical_fallback": True,
+            }
+        return {
+            **prov,
+            "status": "not_found",
+        }
+
+    scorecards: dict[str, dict[str, Any]] = dict(
+        zip(repos, _pmap(card, list(zip(repos, deps_lookup_repos, gh_infos)), workers))
+    )
 
     osv_status = "ok"
     try:
