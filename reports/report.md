@@ -120,3 +120,24 @@ By source repository:
 | pypi (7) | d<=3 | 36 | 31 | 12.9% | 5 | 5 | 3/7 | 0/7 |
 | pypi (7) | d<=4 | 36 | 31 | 12.9% | 5 | 5 | 3/7 | 0/7 |
 | pypi (7) | full | 36 | 31 | 12.9% | 5 | 5 | 3/7 | 0/7 |
+
+## Threshold sensitivity (weak_below = 4.0, 5.0, 6.0)
+
+Ecosystems in snapshot: npm, pypi. crates.io is not included in this snapshot.
+
+| weak_below | unique weak | all roots w/ weak | all median share | weak w/o OSV | strong roots w/ weak | strong median share |
+|---|---|---|---|---|---|---|
+| 4.0 | 159 | 9/14 | 20.8% | 197/197 (100.0%) | 5/8 | 20.8% |
+| 5.0 | 201 | 10/14 | 37.1% | 251/251 (100.0%) | 5/8 | 25.0% |
+| 6.0 | 247 | 11/14 | 55.7% | 305/308 (99.0%) | 6/8 | 46.5% |
+
+Strong roots by ecosystem:
+
+| ecosystem | weak_below | strong roots w/ weak | only via transitive | median weak share | weak w/o OSV |
+|---|---|---|---|---|---|
+| npm | 4.0 | 3/3 | 1 | 58.0% | 59/59 (100.0%) |
+| npm | 5.0 | 3/3 | 0 | 74.0% | 69/69 (100.0%) |
+| npm | 6.0 | 3/3 | 0 | 87.5% | 84/84 (100.0%) |
+| pypi | 4.0 | 2/5 | 1 | 0.0% | 4/4 (100.0%) |
+| pypi | 5.0 | 2/5 | 1 | 0.0% | 5/5 (100.0%) |
+| pypi | 6.0 | 3/5 | 0 | 33.3% | 11/11 (100.0%) |

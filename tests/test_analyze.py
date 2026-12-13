@@ -113,3 +113,27 @@ def test_depth_breakdown_captures_transitive_risk(snapshot):
     assert pypi_rows["d<=2"]["roots_with_osv"] == 2
     assert pypi_rows["d<=2"]["missing_scorecard"] == 1
     assert pypi_rows["full"]["paths"] > pypi_rows["d<=1"]["paths"]
+
+
+def test_threshold_sensitivity_reuses_metrics_and_respects_boundaries(snapshot):
+    # Add a boundary package scoring exactly 4.0 (strict < 4.0 excludes it; < 5.0 includes it).
+    snapshot["scorecards"]["github.com/o/b"]["score"] = 4.0
+    sens = an.threshold_sensitivity(snapshot)
+
+    assert sens["ecosystems"] == ["npm", "pypi"]
+    assert "crates.io" in sens["excluded_note"]
+    by_t = {r["weak_below"]: r for r in sens["rows"]}
+
+    # At weak_below=4.0, github.com/o/b (score 4.0) is NOT weak -> only pypi:d@1 and npm:d2@1.
+    assert by_t[4.0]["unique_weak_packages"] == 2
+    assert by_t[4.0]["all_roots"]["inherit_weak"] == 3
+    assert by_t[4.0]["strong_roots"]["inherit_weak_only_via_transitive"] == 1
+
+    # At weak_below=5.0, github.com/o/b (score 4.0) IS weak -> 3 unique weak packages.
+    assert by_t[5.0]["unique_weak_packages"] == 3
+    assert by_t[5.0]["strong_roots"]["inherit_weak_only_via_transitive"] == 0
+
+    # At weak_below=6.0, github.com/o/c (score 6.0) is still NOT weak (strict < 6.0).
+    assert by_t[6.0]["unique_weak_packages"] == 3
+    assert by_t[6.0]["strong_roots_by_system"]["pypi"]["inherit_weak"] == 1
+    assert by_t[6.0]["strong_roots_by_system"]["npm"]["inherit_weak"] == 1

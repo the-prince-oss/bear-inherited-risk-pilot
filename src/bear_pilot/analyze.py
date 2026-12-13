@@ -36,6 +36,7 @@ CAPACITY = frozenset({"Code-Review", "Maintained", "Contributors", "Branch-Prote
 
 WEAK_BELOW = 5.0
 STRONG_FROM = 7.0
+THRESHOLD_SWEEP = (4.0, 5.0, 6.0)
 
 
 def check_kind(name: str) -> str:
@@ -343,6 +344,38 @@ def coverage(snapshot: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def threshold_sensitivity(
+    snapshot: dict[str, Any],
+    thresholds: tuple[float, ...] = THRESHOLD_SWEEP,
+    strong_from: float = STRONG_FROM,
+) -> dict[str, Any]:
+    """Compare Q2/Q3 inheritance sensitivity across multiple weak_below cutoffs (WG BEAR #69)."""
+    systems = sorted({r["system"] for r in snapshot["roots"]})
+    rows: list[dict[str, Any]] = []
+    for t in thresholds:
+        q2 = root_inheritance(snapshot, weak_below=t, strong_from=strong_from)["summary"]
+        q3 = shared_weak_dependencies(snapshot, weak_below=t)
+        by_system = {
+            sys_name: q2[f"strong_roots/{sys_name}"]
+            for sys_name in systems
+            if f"strong_roots/{sys_name}" in q2
+        }
+        rows.append(
+            {
+                "weak_below": t,
+                "unique_weak_packages": q3["weak_package_versions"],
+                "all_roots": q2["all_roots"],
+                "strong_roots": q2["strong_roots"],
+                "strong_roots_by_system": by_system,
+            }
+        )
+    return {
+        "ecosystems": systems,
+        "excluded_note": "crates.io is not included in this snapshot." if "crates" not in systems and "cargo" not in systems else None,
+        "rows": rows,
+    }
+
+
 def analyze(snapshot: dict[str, Any], weak_below: float = WEAK_BELOW, strong_from: float = STRONG_FROM) -> dict[str, Any]:
     return {
         "parameters": {"weak_below": weak_below, "strong_from": strong_from},
@@ -352,4 +385,5 @@ def analyze(snapshot: dict[str, Any], weak_below: float = WEAK_BELOW, strong_fro
         "q2_inheritance": root_inheritance(snapshot, weak_below, strong_from),
         "q3_shared_weak": shared_weak_dependencies(snapshot, weak_below),
         "depth_breakdown": depth_breakdown(snapshot, weak_below),
+        "threshold_sensitivity": threshold_sensitivity(snapshot, strong_from=strong_from),
     }

@@ -971,5 +971,152 @@
       }
     ],
     "weak_package_versions": 201
+  },
+  "threshold_sensitivity": {
+    "ecosystems": [
+      "npm",
+      "pypi"
+    ],
+    "excluded_note": "crates.io is not included in this snapshot.",
+    "rows": [
+      {
+        "all_roots": {
+          "inherit_weak": 9,
+          "inherit_weak_only_via_transitive": 3,
+          "median_weak_share_of_known": 0.2083,
+          "roots": 14,
+          "roots_with_dependencies": 14,
+          "weak_dependency_versions": 197,
+          "weak_without_any_advisory": 197,
+          "weak_without_any_advisory_share": 1.0
+        },
+        "strong_roots": {
+          "inherit_weak": 5,
+          "inherit_weak_only_via_transitive": 2,
+          "median_weak_share_of_known": 0.2083,
+          "roots": 8,
+          "roots_with_dependencies": 8,
+          "weak_dependency_versions": 63,
+          "weak_without_any_advisory": 63,
+          "weak_without_any_advisory_share": 1.0
+        },
+        "strong_roots_by_system": {
+          "npm": {
+            "inherit_weak": 3,
+            "inherit_weak_only_via_transitive": 1,
+            "median_weak_share_of_known": 0.58,
+            "roots": 3,
+            "roots_with_dependencies": 3,
+            "weak_dependency_versions": 59,
+            "weak_without_any_advisory": 59,
+            "weak_without_any_advisory_share": 1.0
+          },
+          "pypi": {
+            "inherit_weak": 2,
+            "inherit_weak_only_via_transitive": 1,
+            "median_weak_share_of_known": 0.0,
+            "roots": 5,
+            "roots_with_dependencies": 5,
+            "weak_dependency_versions": 4,
+            "weak_without_any_advisory": 4,
+            "weak_without_any_advisory_share": 1.0
+          }
+        },
+        "unique_weak_packages": 159,
+        "weak_below": 4.0
+      },
+      {
+        "all_roots": {
+          "inherit_weak": 10,
+          "inherit_weak_only_via_transitive": 1,
+          "median_weak_share_of_known": 0.3708,
+          "roots": 14,
+          "roots_with_dependencies": 14,
+          "weak_dependency_versions": 251,
+          "weak_without_any_advisory": 251,
+          "weak_without_any_advisory_share": 1.0
+        },
+        "strong_roots": {
+          "inherit_weak": 5,
+          "inherit_weak_only_via_transitive": 1,
+          "median_weak_share_of_known": 0.25,
+          "roots": 8,
+          "roots_with_dependencies": 8,
+          "weak_dependency_versions": 74,
+          "weak_without_any_advisory": 74,
+          "weak_without_any_advisory_share": 1.0
+        },
+        "strong_roots_by_system": {
+          "npm": {
+            "inherit_weak": 3,
+            "inherit_weak_only_via_transitive": 0,
+            "median_weak_share_of_known": 0.74,
+            "roots": 3,
+            "roots_with_dependencies": 3,
+            "weak_dependency_versions": 69,
+            "weak_without_any_advisory": 69,
+            "weak_without_any_advisory_share": 1.0
+          },
+          "pypi": {
+            "inherit_weak": 2,
+            "inherit_weak_only_via_transitive": 1,
+            "median_weak_share_of_known": 0.0,
+            "roots": 5,
+            "roots_with_dependencies": 5,
+            "weak_dependency_versions": 5,
+            "weak_without_any_advisory": 5,
+            "weak_without_any_advisory_share": 1.0
+          }
+        },
+        "unique_weak_packages": 201,
+        "weak_below": 5.0
+      },
+      {
+        "all_roots": {
+          "inherit_weak": 11,
+          "inherit_weak_only_via_transitive": 0,
+          "median_weak_share_of_known": 0.557,
+          "roots": 14,
+          "roots_with_dependencies": 14,
+          "weak_dependency_versions": 308,
+          "weak_without_any_advisory": 305,
+          "weak_without_any_advisory_share": 0.9903
+        },
+        "strong_roots": {
+          "inherit_weak": 6,
+          "inherit_weak_only_via_transitive": 0,
+          "median_weak_share_of_known": 0.4653,
+          "roots": 8,
+          "roots_with_dependencies": 8,
+          "weak_dependency_versions": 95,
+          "weak_without_any_advisory": 95,
+          "weak_without_any_advisory_share": 1.0
+        },
+        "strong_roots_by_system": {
+          "npm": {
+            "inherit_weak": 3,
+            "inherit_weak_only_via_transitive": 0,
+            "median_weak_share_of_known": 0.875,
+            "roots": 3,
+            "roots_with_dependencies": 3,
+            "weak_dependency_versions": 84,
+            "weak_without_any_advisory": 84,
+            "weak_without_any_advisory_share": 1.0
+          },
+          "pypi": {
+            "inherit_weak": 3,
+            "inherit_weak_only_via_transitive": 0,
+            "median_weak_share_of_known": 0.3333,
+            "roots": 5,
+            "roots_with_dependencies": 5,
+            "weak_dependency_versions": 11,
+            "weak_without_any_advisory": 11,
+            "weak_without_any_advisory_share": 1.0
+          }
+        },
+        "unique_weak_packages": 247,
+        "weak_below": 6.0
+      }
+    ]
   }
 }

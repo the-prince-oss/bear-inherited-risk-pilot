@@ -138,4 +138,52 @@ def render(results: dict[str, Any]) -> str:
                 ],
             )
         )
+
+    thresh = results.get("threshold_sensitivity")
+    if thresh and thresh.get("rows"):
+        ecos = ", ".join(thresh.get("ecosystems", []))
+        note = f" Ecosystems in snapshot: {ecos}."
+        if thresh.get("excluded_note"):
+            note += f" {thresh['excluded_note']}"
+        out += ["", "## Threshold sensitivity (weak_below = 4.0, 5.0, 6.0)", "", note.strip(), ""]
+        out.append(
+            _table(
+                ["weak_below", "unique weak", "all roots w/ weak", "all median share", "weak w/o OSV", "strong roots w/ weak", "strong median share"],
+                [
+                    [
+                        r["weak_below"],
+                        r["unique_weak_packages"],
+                        f"{r['all_roots']['inherit_weak']}/{r['all_roots']['roots_with_dependencies']}",
+                        _pct(r["all_roots"]["median_weak_share_of_known"]),
+                        f"{r['all_roots']['weak_without_any_advisory']}/{r['all_roots']['weak_dependency_versions']} ({_pct(r['all_roots']['weak_without_any_advisory_share'])})",
+                        f"{r['strong_roots']['inherit_weak']}/{r['strong_roots']['roots_with_dependencies']}",
+                        _pct(r["strong_roots"]["median_weak_share_of_known"]),
+                    ]
+                    for r in thresh["rows"]
+                ],
+            )
+        )
+        eco_rows = []
+        for sys_name in thresh.get("ecosystems", []):
+            for r in thresh["rows"]:
+                s = r["strong_roots_by_system"].get(sys_name)
+                if s:
+                    eco_rows.append(
+                        [
+                            sys_name,
+                            r["weak_below"],
+                            f"{s['inherit_weak']}/{s['roots_with_dependencies']}",
+                            s["inherit_weak_only_via_transitive"],
+                            _pct(s["median_weak_share_of_known"]),
+                            f"{s['weak_without_any_advisory']}/{s['weak_dependency_versions']} ({_pct(s['weak_without_any_advisory_share'])})",
+                        ]
+                    )
+        if eco_rows:
+            out += ["", "Strong roots by ecosystem:", ""]
+            out.append(
+                _table(
+                    ["ecosystem", "weak_below", "strong roots w/ weak", "only via transitive", "median weak share", "weak w/o OSV"],
+                    eco_rows,
+                )
+            )
     return "\n".join(out) + "\n"
