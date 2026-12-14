@@ -3,8 +3,8 @@ import re
 
 from bear_pilot import clients, sbom
 from bear_pilot.collect import _depths, collect_snapshot, pkg_key
-from bear_pilot.clients import FetchError
-from test_clients import FakeFetcher
+from bear_pilot.clients import FetchError, Fetcher
+from test_clients import FakeFetcher, _Resp, _http_error
 
 DEPS = clients.DEPS_DEV
 
@@ -77,6 +77,99 @@ def test_collect_skips_roots_that_do_not_resolve():
 
     assert [r["name"] for r in snap["roots"]] == ["root"]
     assert snap["meta"]["skipped_roots"][0]["name"] == "ghost"
+    assert snap["meta"]["skipped_roots"][0]["stage"] == "package_lookup"
+
+
+def test_collect_preserves_go_dependency_graph_404_diagnostics():
+    cobra_pkg_url = f"{DEPS}/systems/go/packages/github.com%2Fspf13%2Fcobra"
+    cobra_dep_url = f"{cobra_pkg_url}/versions/v1.10.2:dependencies"
+
+    world = _fake_world()
+    world.gets[cobra_pkg_url] = {
+        "versions": [{"versionKey": {"version": "v1.10.2"}, "isDefault": True}]
+    }
+    world.not_found_bodies = {cobra_dep_url: "dependencies not found"}
+
+    snap = collect_snapshot(world, [("pypi", "root"), ("go", "github.com/spf13/cobra"), ("pypi", "ghost")], workers=1)
+
+    assert [r["id"] for r in snap["roots"]] == ["pypi:root@1.0"]
+    skipped = snap["meta"]["skipped_roots"]
+    assert len(skipped) == 2
+
+    go_skip = skipped[0]
+    assert go_skip == {
+        "system": "go",
+        "name": "github.com/spf13/cobra",
+        "version": "v1.10.2",
+        "purl": "pkg:golang/github.com/spf13/cobra@v1.10.2",
+        "stage": "dependency_graph",
+        "endpoint": cobra_dep_url,
+        "http_status": 404,
+        "response_body": "dependencies not found",
+        "reason": "dependency graph unavailable (HTTP 404)",
+    }
+
+    ghost_skip = skipped[1]
+    assert ghost_skip["stage"] == "package_lookup"
+    assert ghost_skip["name"] == "ghost"
+
+
+def test_collect_preserves_5xx_fetch_error_bodies_and_empty_200_graph(monkeypatch):
+    pkg_5xx_url = f"{DEPS}/systems/pypi/packages/badpkg"
+    dep_5xx_pkg_url = f"{DEPS}/systems/npm/packages/baddep"
+    dep_5xx_url = f"{dep_5xx_pkg_url}/versions/1.0.0:dependencies"
+    empty_pkg_url = f"{DEPS}/systems/go/packages/github.com%2Fo%2Fempty"
+    empty_dep_url = f"{empty_pkg_url}/versions/v1.0.0:dependencies"
+
+    def fake_urlopen(req, timeout):
+        url = req.full_url
+        if url == pkg_5xx_url:
+            raise _http_error(503, body=b"upstream package service unavailable")
+        if url == dep_5xx_pkg_url:
+            return _Resp({"versions": [{"versionKey": {"version": "1.0.0"}, "isDefault": True}]})
+        if url == dep_5xx_url:
+            raise _http_error(500, body=b"internal dependency resolver error")
+        if url == empty_pkg_url:
+            return _Resp({"versions": [{"versionKey": {"version": "v1.0.0"}, "isDefault": True}]})
+        if url == empty_dep_url:
+            return _Resp({"nodes": [], "edges": []})
+        raise AssertionError(f"unexpected URL: {url}")
+
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+    snap = collect_snapshot(
+        Fetcher(retries=0, backoff=0),
+        [("pypi", "badpkg"), ("npm", "baddep"), ("go", "github.com/o/empty")],
+        workers=1,
+    )
+
+    assert snap["roots"] == []
+    skipped = snap["meta"]["skipped_roots"]
+    assert len(skipped) == 3
+
+    pkg_err, dep_err, empty_skip = skipped
+    assert pkg_err["stage"] == "package_lookup"
+    assert pkg_err["http_status"] == 503
+    assert pkg_err["response_body"] == "upstream package service unavailable"
+    assert pkg_err["endpoint"] == pkg_5xx_url
+
+    assert dep_err["stage"] == "dependency_graph"
+    assert dep_err["version"] == "1.0.0"
+    assert dep_err["purl"] == "pkg:npm/baddep@1.0.0"
+    assert dep_err["http_status"] == 500
+    assert dep_err["response_body"] == "internal dependency resolver error"
+    assert dep_err["endpoint"] == dep_5xx_url
+
+    assert empty_skip == {
+        "system": "go",
+        "name": "github.com/o/empty",
+        "version": "v1.0.0",
+        "purl": "pkg:golang/github.com/o/empty@v1.0.0",
+        "stage": "dependency_graph",
+        "endpoint": empty_dep_url,
+        "http_status": 200,
+        "response_body": None,
+        "reason": "no resolved dependency graph",
+    }
 
 
 def test_collect_preserves_cased_scorecard_lookup_and_deduplicates_mixed_case():

@@ -201,8 +201,8 @@ class _Resp:
         return False
 
 
-def _http_error(code, headers=None):
-    return urllib.error.HTTPError("http://x", code, "err", headers or {}, io.BytesIO(b""))
+def _http_error(code, headers=None, body=b""):
+    return urllib.error.HTTPError("http://x", code, "err", headers or {}, io.BytesIO(body))
 
 
 def test_github_repo_info_handles_unchanged_casing_transfer_and_missing_token(monkeypatch):
@@ -288,10 +288,27 @@ def test_github_repo_info_handles_404_403_429_and_network_errors(monkeypatch):
 
 def test_fetcher_maps_404_to_none(monkeypatch):
     def fake_urlopen(req, timeout):
-        raise _http_error(404)
+        raise _http_error(404, body=b"dependencies not found")
 
     monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
     assert Fetcher(retries=0).get("http://x") is None
+    assert Fetcher(retries=0).get_with_status("http://x") == (404, None, "dependencies not found")
+
+
+def test_dependency_graph_with_status_captures_404_body(monkeypatch):
+    def fake_urlopen(req, timeout):
+        raise _http_error(404, body=b"dependencies not found\n")
+
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+    graph, diag = clients.dependency_graph_with_status(
+        Fetcher(retries=0), "go", "github.com/spf13/cobra", "v1.10.2"
+    )
+    assert graph is None
+    assert diag == {
+        "endpoint": f"{clients.DEPS_DEV}/systems/go/packages/github.com%2Fspf13%2Fcobra/versions/v1.10.2:dependencies",
+        "http_status": 404,
+        "response_body": "dependencies not found",
+    }
 
 
 def test_fetcher_retries_transient_errors_then_succeeds(monkeypatch):

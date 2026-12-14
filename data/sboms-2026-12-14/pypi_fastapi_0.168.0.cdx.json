@@ -1,0 +1,347 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "pkg:pypi/annotated-doc@0.0.7",
+      "name": "annotated-doc",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/fastapi/annotated-doc"
+        },
+        {
+          "name": "openssf:scorecard-unknown",
+          "value": "no_scorecard"
+        }
+      ],
+      "purl": "pkg:pypi/annotated-doc@0.0.7",
+      "type": "library",
+      "version": "0.0.7"
+    },
+    {
+      "bom-ref": "pkg:pypi/annotated-types@0.8.0",
+      "name": "annotated-types",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/annotated-types/annotated-types"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "5.2"
+        }
+      ],
+      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "type": "library",
+      "version": "0.8.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/anyio@4.16.0",
+      "name": "anyio",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/agronholm/anyio"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "5.4"
+        }
+      ],
+      "purl": "pkg:pypi/anyio@4.16.0",
+      "type": "library",
+      "version": "4.16.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/idna@3.22.0",
+      "name": "idna",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/kjd/idna"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "8.7"
+        }
+      ],
+      "purl": "pkg:pypi/idna@3.22.0",
+      "type": "library",
+      "version": "3.22.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/opentelemetry-api@1.46.1",
+      "name": "opentelemetry-api",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/open-telemetry/opentelemetry-python"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "8.0"
+        }
+      ],
+      "purl": "pkg:pypi/opentelemetry-api@1.46.1",
+      "type": "library",
+      "version": "1.46.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/pydantic@2.14.4",
+      "name": "pydantic",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/pydantic/pydantic"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "6.8"
+        }
+      ],
+      "purl": "pkg:pypi/pydantic@2.14.4",
+      "type": "library",
+      "version": "2.14.4"
+    },
+    {
+      "bom-ref": "pkg:pypi/pydantic-core@2.50.5",
+      "name": "pydantic-core",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/pydantic/pydantic"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "6.8"
+        }
+      ],
+      "purl": "pkg:pypi/pydantic-core@2.50.5",
+      "type": "library",
+      "version": "2.50.5"
+    },
+    {
+      "bom-ref": "pkg:pypi/starlette@1.10.0",
+      "name": "starlette",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/kludex/starlette"
+        },
+        {
+          "name": "openssf:scorecard-unknown",
+          "value": "no_scorecard"
+        }
+      ],
+      "purl": "pkg:pypi/starlette@1.10.0",
+      "type": "library",
+      "version": "1.10.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/typing-extensions@4.16.0",
+      "name": "typing-extensions",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/python/typing_extensions"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "8.7"
+        }
+      ],
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "type": "library",
+      "version": "4.16.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/typing-inspection@0.4.5",
+      "name": "typing-inspection",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/pydantic/typing-inspection"
+        },
+        {
+          "name": "openssf:scorecard-unknown",
+          "value": "no_scorecard"
+        }
+      ],
+      "purl": "pkg:pypi/typing-inspection@0.4.5",
+      "type": "library",
+      "version": "0.4.5"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/annotated-doc@0.0.7"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/annotated-types@0.8.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/idna@3.22.0",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ],
+      "ref": "pkg:pypi/anyio@4.16.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/annotated-doc@0.0.7",
+        "pkg:pypi/anyio@4.16.0",
+        "pkg:pypi/opentelemetry-api@1.46.1",
+        "pkg:pypi/pydantic@2.14.4",
+        "pkg:pypi/starlette@1.10.0",
+        "pkg:pypi/typing-extensions@4.16.0",
+        "pkg:pypi/typing-inspection@0.4.5"
+      ],
+      "ref": "pkg:pypi/fastapi@0.168.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/idna@3.22.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/typing-extensions@4.16.0"
+      ],
+      "ref": "pkg:pypi/opentelemetry-api@1.46.1"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/typing-extensions@4.16.0"
+      ],
+      "ref": "pkg:pypi/pydantic-core@2.50.5"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/annotated-types@0.8.0",
+        "pkg:pypi/pydantic-core@2.50.5",
+        "pkg:pypi/typing-extensions@4.16.0",
+        "pkg:pypi/typing-inspection@0.4.5"
+      ],
+      "ref": "pkg:pypi/pydantic@2.14.4"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/anyio@4.16.0"
+      ],
+      "ref": "pkg:pypi/starlette@1.10.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/typing-extensions@4.16.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/typing-extensions@4.16.0"
+      ],
+      "ref": "pkg:pypi/typing-inspection@0.4.5"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "pkg:pypi/fastapi@0.168.0",
+      "name": "fastapi",
+      "purl": "pkg:pypi/fastapi@0.168.0",
+      "type": "library",
+      "version": "0.168.0"
+    },
+    "timestamp": "2026-12-14T04:21:53Z",
+    "tools": {
+      "components": [
+        {
+          "name": "bear-inherited-risk-pilot",
+          "type": "application",
+          "version": "0.1.0"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:4e82fc6b-14f5-5a24-97d8-af47cac41370",
+  "specVersion": "1.5",
+  "version": 1
+}

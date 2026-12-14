@@ -1,0 +1,64 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "pkg:pypi/typing-extensions@4.16.0",
+      "name": "typing-extensions",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/python/typing_extensions"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "8.7"
+        }
+      ],
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "type": "library",
+      "version": "4.16.0"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "pkg:pypi/typing-extensions@4.16.0"
+      ],
+      "ref": "pkg:pypi/sqlalchemy@2.1.10"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/typing-extensions@4.16.0"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "pkg:pypi/sqlalchemy@2.1.10",
+      "name": "sqlalchemy",
+      "purl": "pkg:pypi/sqlalchemy@2.1.10",
+      "type": "library",
+      "version": "2.1.10"
+    },
+    "timestamp": "2026-12-14T04:21:53Z",
+    "tools": {
+      "components": [
+        {
+          "name": "bear-inherited-risk-pilot",
+          "type": "application",
+          "version": "0.1.0"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:b38f9ca3-d39f-5c21-99d8-fb9f4daba0b8",
+  "specVersion": "1.5",
+  "version": 1
+}

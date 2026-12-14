@@ -1,0 +1,125 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "pkg:pypi/numpy@2.5.5",
+      "name": "numpy",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/numpy/numpy"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "8.8"
+        }
+      ],
+      "purl": "pkg:pypi/numpy@2.5.5",
+      "type": "library",
+      "version": "2.5.5"
+    },
+    {
+      "bom-ref": "pkg:pypi/python-dateutil@4.0.0",
+      "name": "python-dateutil",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/dateutil/dateutil"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "6.6"
+        }
+      ],
+      "purl": "pkg:pypi/python-dateutil@4.0.0",
+      "type": "library",
+      "version": "4.0.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/tzdata@2026.6.0",
+      "name": "tzdata",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/python/tzdata"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "6.9"
+        }
+      ],
+      "purl": "pkg:pypi/tzdata@2026.6.0",
+      "type": "library",
+      "version": "2026.6.0"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/numpy@2.5.5"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/numpy@2.5.5",
+        "pkg:pypi/python-dateutil@4.0.0"
+      ],
+      "ref": "pkg:pypi/pandas@3.1.2"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/tzdata@2026.6.0"
+      ],
+      "ref": "pkg:pypi/python-dateutil@4.0.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/tzdata@2026.6.0"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "pkg:pypi/pandas@3.1.2",
+      "name": "pandas",
+      "purl": "pkg:pypi/pandas@3.1.2",
+      "type": "library",
+      "version": "3.1.2"
+    },
+    "timestamp": "2026-12-14T04:21:53Z",
+    "tools": {
+      "components": [
+        {
+          "name": "bear-inherited-risk-pilot",
+          "type": "application",
+          "version": "0.1.0"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:22e12453-773e-5bca-b4d1-657e01bdc526",
+  "specVersion": "1.5",
+  "version": 1
+}

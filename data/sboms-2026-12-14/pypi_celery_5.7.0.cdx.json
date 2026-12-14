@@ -1,0 +1,466 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "pkg:pypi/amqp@5.4.2",
+      "name": "amqp",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/celery/py-amqp"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "5.8"
+        }
+      ],
+      "purl": "pkg:pypi/amqp@5.4.2",
+      "type": "library",
+      "version": "5.4.2"
+    },
+    {
+      "bom-ref": "pkg:pypi/billiard@4.3.2",
+      "name": "billiard",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/celery/billiard"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "6.5"
+        }
+      ],
+      "purl": "pkg:pypi/billiard@4.3.2",
+      "type": "library",
+      "version": "4.3.2"
+    },
+    {
+      "bom-ref": "pkg:pypi/click@8.5.1",
+      "name": "click",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/pallets/click"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "7.3"
+        }
+      ],
+      "purl": "pkg:pypi/click@8.5.1",
+      "type": "library",
+      "version": "8.5.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/click-didyoumean@0.3.1",
+      "name": "click-didyoumean",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/click-contrib/click-didyoumean"
+        },
+        {
+          "name": "openssf:scorecard-unknown",
+          "value": "no_scorecard"
+        }
+      ],
+      "purl": "pkg:pypi/click-didyoumean@0.3.1",
+      "type": "library",
+      "version": "0.3.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/click-plugins@1.1.1.2",
+      "name": "click-plugins",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/click-contrib/click-plugins"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "2.2"
+        }
+      ],
+      "purl": "pkg:pypi/click-plugins@1.1.1.2",
+      "type": "library",
+      "version": "1.1.1.2"
+    },
+    {
+      "bom-ref": "pkg:pypi/click-repl@0.4.1",
+      "name": "click-repl",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/click-contrib/click-repl"
+        },
+        {
+          "name": "openssf:scorecard-unknown",
+          "value": "no_scorecard"
+        }
+      ],
+      "purl": "pkg:pypi/click-repl@0.4.1",
+      "type": "library",
+      "version": "0.4.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/kombu@5.7.0",
+      "name": "kombu",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/celery/kombu"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "6.6"
+        }
+      ],
+      "purl": "pkg:pypi/kombu@5.7.0",
+      "type": "library",
+      "version": "5.7.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/prompt-toolkit@3.0.53",
+      "name": "prompt-toolkit",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/prompt-toolkit/python-prompt-toolkit"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "4.7"
+        }
+      ],
+      "purl": "pkg:pypi/prompt-toolkit@3.0.53",
+      "type": "library",
+      "version": "3.0.53"
+    },
+    {
+      "bom-ref": "pkg:pypi/python-dateutil@2.9.0.post0",
+      "name": "python-dateutil",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/dateutil/dateutil"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "6.6"
+        }
+      ],
+      "purl": "pkg:pypi/python-dateutil@2.9.0.post0",
+      "type": "library",
+      "version": "2.9.0.post0"
+    },
+    {
+      "bom-ref": "pkg:pypi/six@1.17.0",
+      "name": "six",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/benjaminp/six"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "3.7"
+        }
+      ],
+      "purl": "pkg:pypi/six@1.17.0",
+      "type": "library",
+      "version": "1.17.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/typing-extensions@4.16.0",
+      "name": "typing-extensions",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "2"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/python/typing_extensions"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "8.7"
+        }
+      ],
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "type": "library",
+      "version": "4.16.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/tzlocal@5.4.5",
+      "name": "tzlocal",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/regebro/tzlocal"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "3.3"
+        }
+      ],
+      "purl": "pkg:pypi/tzlocal@5.4.5",
+      "type": "library",
+      "version": "5.4.5"
+    },
+    {
+      "bom-ref": "pkg:pypi/vine@5.1.0",
+      "name": "vine",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "direct"
+        },
+        {
+          "name": "bear:depth",
+          "value": "1"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/celery/vine"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "5.9"
+        }
+      ],
+      "purl": "pkg:pypi/vine@5.1.0",
+      "type": "library",
+      "version": "5.1.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/wcwidth@0.9.6",
+      "name": "wcwidth",
+      "properties": [
+        {
+          "name": "bear:relation",
+          "value": "indirect"
+        },
+        {
+          "name": "bear:depth",
+          "value": "3"
+        },
+        {
+          "name": "bear:source-repo",
+          "value": "github.com/jquast/wcwidth"
+        },
+        {
+          "name": "openssf:scorecard-score",
+          "value": "5.2"
+        }
+      ],
+      "purl": "pkg:pypi/wcwidth@0.9.6",
+      "type": "library",
+      "version": "0.9.6"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "pkg:pypi/vine@5.1.0"
+      ],
+      "ref": "pkg:pypi/amqp@5.4.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/billiard@4.3.2"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/billiard@4.3.2",
+        "pkg:pypi/click-didyoumean@0.3.1",
+        "pkg:pypi/click-plugins@1.1.1.2",
+        "pkg:pypi/click-repl@0.4.1",
+        "pkg:pypi/click@8.5.1",
+        "pkg:pypi/kombu@5.7.0",
+        "pkg:pypi/python-dateutil@2.9.0.post0",
+        "pkg:pypi/tzlocal@5.4.5",
+        "pkg:pypi/vine@5.1.0"
+      ],
+      "ref": "pkg:pypi/celery@5.7.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/click@8.5.1"
+      ],
+      "ref": "pkg:pypi/click-didyoumean@0.3.1"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/click@8.5.1"
+      ],
+      "ref": "pkg:pypi/click-plugins@1.1.1.2"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/click@8.5.1",
+        "pkg:pypi/prompt-toolkit@3.0.53",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ],
+      "ref": "pkg:pypi/click-repl@0.4.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/click@8.5.1"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/amqp@5.4.2",
+        "pkg:pypi/vine@5.1.0"
+      ],
+      "ref": "pkg:pypi/kombu@5.7.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/wcwidth@0.9.6"
+      ],
+      "ref": "pkg:pypi/prompt-toolkit@3.0.53"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/six@1.17.0"
+      ],
+      "ref": "pkg:pypi/python-dateutil@2.9.0.post0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/six@1.17.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/typing-extensions@4.16.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/tzlocal@5.4.5"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/vine@5.1.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/wcwidth@0.9.6"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "pkg:pypi/celery@5.7.0",
+      "name": "celery",
+      "purl": "pkg:pypi/celery@5.7.0",
+      "type": "library",
+      "version": "5.7.0"
+    },
+    "timestamp": "2026-12-14T04:21:53Z",
+    "tools": {
+      "components": [
+        {
+          "name": "bear-inherited-risk-pilot",
+          "type": "application",
+          "version": "0.1.0"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:a0ea9402-cebb-5107-8ded-a9f6f41b7c91",
+  "specVersion": "1.5",
+  "version": 1
+}

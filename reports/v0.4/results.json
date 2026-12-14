@@ -1,0 +1,1155 @@
+{
+  "collected_at": "2026-12-14T04:21:53Z",
+  "coverage": {
+    "npm": {
+      "no_github_repo": 1,
+      "no_scorecard": 183,
+      "package_versions": 585,
+      "scored": 401,
+      "scored_share": 0.6855
+    },
+    "pypi": {
+      "no_scorecard": 8,
+      "package_versions": 47,
+      "scored": 39,
+      "scored_share": 0.8298
+    }
+  },
+  "depth_breakdown": [
+    {
+      "cutoff": "d<=1",
+      "missing_scorecard": 32,
+      "missing_share": 0.2148,
+      "osv_path_hits": 2,
+      "paths": 154,
+      "roots": 16,
+      "roots_with_osv": 1,
+      "roots_with_weak": 10,
+      "scope": "all",
+      "unique_deps": 149,
+      "unique_weak": 42,
+      "weak_without_advisory": 42
+    },
+    {
+      "cutoff": "d<=2",
+      "missing_scorecard": 111,
+      "missing_share": 0.3364,
+      "osv_path_hits": 2,
+      "paths": 354,
+      "roots": 16,
+      "roots_with_osv": 1,
+      "roots_with_weak": 10,
+      "scope": "all",
+      "unique_deps": 330,
+      "unique_weak": 103,
+      "weak_without_advisory": 103
+    },
+    {
+      "cutoff": "d<=3",
+      "missing_scorecard": 142,
+      "missing_share": 0.3235,
+      "osv_path_hits": 3,
+      "paths": 478,
+      "roots": 16,
+      "roots_with_osv": 2,
+      "roots_with_weak": 11,
+      "scope": "all",
+      "unique_deps": 439,
+      "unique_weak": 157,
+      "weak_without_advisory": 157
+    },
+    {
+      "cutoff": "d<=4",
+      "missing_scorecard": 184,
+      "missing_share": 0.3251,
+      "osv_path_hits": 4,
+      "paths": 631,
+      "roots": 16,
+      "roots_with_osv": 2,
+      "roots_with_weak": 11,
+      "scope": "all",
+      "unique_deps": 566,
+      "unique_weak": 208,
+      "weak_without_advisory": 208
+    },
+    {
+      "cutoff": "full",
+      "missing_scorecard": 190,
+      "missing_share": 0.3084,
+      "osv_path_hits": 6,
+      "paths": 727,
+      "roots": 16,
+      "roots_with_osv": 2,
+      "roots_with_weak": 11,
+      "scope": "all",
+      "unique_deps": 616,
+      "unique_weak": 233,
+      "weak_without_advisory": 233
+    },
+    {
+      "cutoff": "d<=1",
+      "missing_scorecard": 25,
+      "missing_share": 0.2137,
+      "osv_path_hits": 2,
+      "paths": 120,
+      "roots": 8,
+      "roots_with_osv": 1,
+      "roots_with_weak": 8,
+      "scope": "npm",
+      "unique_deps": 117,
+      "unique_weak": 39,
+      "weak_without_advisory": 39
+    },
+    {
+      "cutoff": "d<=2",
+      "missing_scorecard": 104,
+      "missing_share": 0.3562,
+      "osv_path_hits": 2,
+      "paths": 310,
+      "roots": 8,
+      "roots_with_osv": 1,
+      "roots_with_weak": 8,
+      "scope": "npm",
+      "unique_deps": 292,
+      "unique_weak": 98,
+      "weak_without_advisory": 98
+    },
+    {
+      "cutoff": "d<=3",
+      "missing_scorecard": 135,
+      "missing_share": 0.3375,
+      "osv_path_hits": 3,
+      "paths": 432,
+      "roots": 8,
+      "roots_with_osv": 2,
+      "roots_with_weak": 8,
+      "scope": "npm",
+      "unique_deps": 400,
+      "unique_weak": 152,
+      "weak_without_advisory": 152
+    },
+    {
+      "cutoff": "d<=4",
+      "missing_scorecard": 177,
+      "missing_share": 0.3359,
+      "osv_path_hits": 4,
+      "paths": 585,
+      "roots": 8,
+      "roots_with_osv": 2,
+      "roots_with_weak": 8,
+      "scope": "npm",
+      "unique_deps": 527,
+      "unique_weak": 203,
+      "weak_without_advisory": 203
+    },
+    {
+      "cutoff": "full",
+      "missing_scorecard": 183,
+      "missing_share": 0.3172,
+      "osv_path_hits": 6,
+      "paths": 681,
+      "roots": 8,
+      "roots_with_osv": 2,
+      "roots_with_weak": 8,
+      "scope": "npm",
+      "unique_deps": 577,
+      "unique_weak": 228,
+      "weak_without_advisory": 228
+    },
+    {
+      "cutoff": "d<=1",
+      "missing_scorecard": 7,
+      "missing_share": 0.2188,
+      "osv_path_hits": 0,
+      "paths": 34,
+      "roots": 8,
+      "roots_with_osv": 0,
+      "roots_with_weak": 2,
+      "scope": "pypi",
+      "unique_deps": 32,
+      "unique_weak": 3,
+      "weak_without_advisory": 3
+    },
+    {
+      "cutoff": "d<=2",
+      "missing_scorecard": 7,
+      "missing_share": 0.1842,
+      "osv_path_hits": 0,
+      "paths": 44,
+      "roots": 8,
+      "roots_with_osv": 0,
+      "roots_with_weak": 2,
+      "scope": "pypi",
+      "unique_deps": 38,
+      "unique_weak": 5,
+      "weak_without_advisory": 5
+    },
+    {
+      "cutoff": "d<=3",
+      "missing_scorecard": 7,
+      "missing_share": 0.1795,
+      "osv_path_hits": 0,
+      "paths": 46,
+      "roots": 8,
+      "roots_with_osv": 0,
+      "roots_with_weak": 3,
+      "scope": "pypi",
+      "unique_deps": 39,
+      "unique_weak": 5,
+      "weak_without_advisory": 5
+    },
+    {
+      "cutoff": "d<=4",
+      "missing_scorecard": 7,
+      "missing_share": 0.1795,
+      "osv_path_hits": 0,
+      "paths": 46,
+      "roots": 8,
+      "roots_with_osv": 0,
+      "roots_with_weak": 3,
+      "scope": "pypi",
+      "unique_deps": 39,
+      "unique_weak": 5,
+      "weak_without_advisory": 5
+    },
+    {
+      "cutoff": "full",
+      "missing_scorecard": 7,
+      "missing_share": 0.1795,
+      "osv_path_hits": 0,
+      "paths": 46,
+      "roots": 8,
+      "roots_with_osv": 0,
+      "roots_with_weak": 3,
+      "scope": "pypi",
+      "unique_deps": 39,
+      "unique_weak": 5,
+      "weak_without_advisory": 5
+    }
+  ],
+  "parameters": {
+    "strong_from": 7.0,
+    "weak_below": 5.0
+  },
+  "q1_failing_checks": {
+    "npm": {
+      "checks": [
+        {
+          "check": "Signed-Releases",
+          "evaluated_repos": 4,
+          "fail_rate": 1.0,
+          "failing_repos": 4,
+          "kind": "automatable"
+        },
+        {
+          "check": "CII-Best-Practices",
+          "evaluated_repos": 263,
+          "fail_rate": 0.9924,
+          "failing_repos": 261,
+          "kind": "capacity"
+        },
+        {
+          "check": "Fuzzing",
+          "evaluated_repos": 262,
+          "fail_rate": 0.9618,
+          "failing_repos": 252,
+          "kind": "capacity"
+        },
+        {
+          "check": "Branch-Protection",
+          "evaluated_repos": 210,
+          "fail_rate": 0.9381,
+          "failing_repos": 197,
+          "kind": "capacity"
+        },
+        {
+          "check": "SAST",
+          "evaluated_repos": 255,
+          "fail_rate": 0.8314,
+          "failing_repos": 212,
+          "kind": "automatable"
+        },
+        {
+          "check": "Code-Review",
+          "evaluated_repos": 263,
+          "fail_rate": 0.7833,
+          "failing_repos": 206,
+          "kind": "capacity"
+        },
+        {
+          "check": "Pinned-Dependencies",
+          "evaluated_repos": 211,
+          "fail_rate": 0.7536,
+          "failing_repos": 159,
+          "kind": "automatable"
+        },
+        {
+          "check": "Maintained",
+          "evaluated_repos": 263,
+          "fail_rate": 0.7148,
+          "failing_repos": 188,
+          "kind": "capacity"
+        },
+        {
+          "check": "Token-Permissions",
+          "evaluated_repos": 211,
+          "fail_rate": 0.6872,
+          "failing_repos": 145,
+          "kind": "automatable"
+        },
+        {
+          "check": "Security-Policy",
+          "evaluated_repos": 263,
+          "fail_rate": 0.3688,
+          "failing_repos": 97,
+          "kind": "automatable"
+        },
+        {
+          "check": "CI-Tests",
+          "evaluated_repos": 26,
+          "fail_rate": 0.3462,
+          "failing_repos": 9,
+          "kind": "capacity"
+        },
+        {
+          "check": "Vulnerabilities",
+          "evaluated_repos": 29,
+          "fail_rate": 0.2414,
+          "failing_repos": 7,
+          "kind": "other"
+        },
+        {
+          "check": "Dependency-Update-Tool",
+          "evaluated_repos": 29,
+          "fail_rate": 0.069,
+          "failing_repos": 2,
+          "kind": "automatable"
+        },
+        {
+          "check": "License",
+          "evaluated_repos": 263,
+          "fail_rate": 0.019,
+          "failing_repos": 5,
+          "kind": "automatable"
+        },
+        {
+          "check": "Binary-Artifacts",
+          "evaluated_repos": 263,
+          "fail_rate": 0.0152,
+          "failing_repos": 4,
+          "kind": "automatable"
+        },
+        {
+          "check": "Contributors",
+          "evaluated_repos": 27,
+          "fail_rate": 0.0,
+          "failing_repos": 0,
+          "kind": "capacity"
+        },
+        {
+          "check": "Dangerous-Workflow",
+          "evaluated_repos": 211,
+          "fail_rate": 0.0,
+          "failing_repos": 0,
+          "kind": "automatable"
+        },
+        {
+          "check": "Packaging",
+          "evaluated_repos": 22,
+          "fail_rate": 0.0,
+          "failing_repos": 0,
+          "kind": "automatable"
+        }
+      ],
+      "failure_share_by_kind": {
+        "automatable": 0.3593,
+        "capacity": 0.6367,
+        "other": 0.004
+      },
+      "scored_repos": 263
+    },
+    "pypi": {
+      "checks": [
+        {
+          "check": "CII-Best-Practices",
+          "evaluated_repos": 37,
+          "fail_rate": 0.8919,
+          "failing_repos": 33,
+          "kind": "capacity"
+        },
+        {
+          "check": "Branch-Protection",
+          "evaluated_repos": 21,
+          "fail_rate": 0.6667,
+          "failing_repos": 14,
+          "kind": "capacity"
+        },
+        {
+          "check": "Code-Review",
+          "evaluated_repos": 37,
+          "fail_rate": 0.5405,
+          "failing_repos": 20,
+          "kind": "capacity"
+        },
+        {
+          "check": "Signed-Releases",
+          "evaluated_repos": 15,
+          "fail_rate": 0.5333,
+          "failing_repos": 8,
+          "kind": "automatable"
+        },
+        {
+          "check": "SAST",
+          "evaluated_repos": 37,
+          "fail_rate": 0.5135,
+          "failing_repos": 19,
+          "kind": "automatable"
+        },
+        {
+          "check": "Token-Permissions",
+          "evaluated_repos": 36,
+          "fail_rate": 0.5,
+          "failing_repos": 18,
+          "kind": "automatable"
+        },
+        {
+          "check": "Pinned-Dependencies",
+          "evaluated_repos": 36,
+          "fail_rate": 0.4722,
+          "failing_repos": 17,
+          "kind": "automatable"
+        },
+        {
+          "check": "Fuzzing",
+          "evaluated_repos": 37,
+          "fail_rate": 0.4324,
+          "failing_repos": 16,
+          "kind": "capacity"
+        },
+        {
+          "check": "Vulnerabilities",
+          "evaluated_repos": 6,
+          "fail_rate": 0.3333,
+          "failing_repos": 2,
+          "kind": "other"
+        },
+        {
+          "check": "Security-Policy",
+          "evaluated_repos": 37,
+          "fail_rate": 0.2973,
+          "failing_repos": 11,
+          "kind": "automatable"
+        },
+        {
+          "check": "Maintained",
+          "evaluated_repos": 37,
+          "fail_rate": 0.1622,
+          "failing_repos": 6,
+          "kind": "capacity"
+        },
+        {
+          "check": "Binary-Artifacts",
+          "evaluated_repos": 37,
+          "fail_rate": 0.0,
+          "failing_repos": 0,
+          "kind": "automatable"
+        },
+        {
+          "check": "CI-Tests",
+          "evaluated_repos": 6,
+          "fail_rate": 0.0,
+          "failing_repos": 0,
+          "kind": "capacity"
+        },
+        {
+          "check": "Contributors",
+          "evaluated_repos": 6,
+          "fail_rate": 0.0,
+          "failing_repos": 0,
+          "kind": "capacity"
+        },
+        {
+          "check": "Dangerous-Workflow",
+          "evaluated_repos": 36,
+          "fail_rate": 0.0,
+          "failing_repos": 0,
+          "kind": "automatable"
+        },
+        {
+          "check": "Dependency-Update-Tool",
+          "evaluated_repos": 6,
+          "fail_rate": 0.0,
+          "failing_repos": 0,
+          "kind": "automatable"
+        },
+        {
+          "check": "License",
+          "evaluated_repos": 37,
+          "fail_rate": 0.0,
+          "failing_repos": 0,
+          "kind": "automatable"
+        },
+        {
+          "check": "Packaging",
+          "evaluated_repos": 15,
+          "fail_rate": 0.0,
+          "failing_repos": 0,
+          "kind": "automatable"
+        }
+      ],
+      "failure_share_by_kind": {
+        "automatable": 0.4451,
+        "capacity": 0.5427,
+        "other": 0.0122
+      },
+      "scored_repos": 37
+    }
+  },
+  "q2_inheritance": {
+    "per_root": [
+      {
+        "dependencies": 4,
+        "direct": 4,
+        "root": "pypi:requests@2.34.2",
+        "root_score": 7.7,
+        "root_unknown": null,
+        "strong": true,
+        "system": "pypi",
+        "transitive": 0,
+        "unknown": 1,
+        "weak_direct": 0,
+        "weak_share_of_known": 0.0,
+        "weak_transitive": 0,
+        "weak_without_advisory": 0,
+        "with_advisory": 0
+      },
+      {
+        "dependencies": 6,
+        "direct": 6,
+        "root": "pypi:flask@3.1.3",
+        "root_score": 7.1,
+        "root_unknown": null,
+        "strong": true,
+        "system": "pypi",
+        "transitive": 0,
+        "unknown": 1,
+        "weak_direct": 0,
+        "weak_share_of_known": 0.0,
+        "weak_transitive": 0,
+        "weak_without_advisory": 0,
+        "with_advisory": 0
+      },
+      {
+        "dependencies": 2,
+        "direct": 2,
+        "root": "pypi:django@6.1.4",
+        "root_score": 6.5,
+        "root_unknown": null,
+        "strong": false,
+        "system": "pypi",
+        "transitive": 0,
+        "unknown": 0,
+        "weak_direct": 1,
+        "weak_share_of_known": 0.5,
+        "weak_transitive": 0,
+        "weak_without_advisory": 1,
+        "with_advisory": 0
+      },
+      {
+        "dependencies": 10,
+        "direct": 7,
+        "root": "pypi:fastapi@0.168.0",
+        "root_score": null,
+        "root_unknown": "no_scorecard",
+        "strong": false,
+        "system": "pypi",
+        "transitive": 3,
+        "unknown": 3,
+        "weak_direct": 0,
+        "weak_share_of_known": 0.0,
+        "weak_transitive": 0,
+        "weak_without_advisory": 0,
+        "with_advisory": 0
+      },
+      {
+        "dependencies": 3,
+        "direct": 2,
+        "root": "pypi:pandas@3.1.2",
+        "root_score": 7.5,
+        "root_unknown": null,
+        "strong": true,
+        "system": "pypi",
+        "transitive": 1,
+        "unknown": 0,
+        "weak_direct": 0,
+        "weak_share_of_known": 0.0,
+        "weak_transitive": 0,
+        "weak_without_advisory": 0,
+        "with_advisory": 0
+      },
+      {
+        "dependencies": 1,
+        "direct": 1,
+        "root": "pypi:sqlalchemy@2.1.10",
+        "root_score": 5.2,
+        "root_unknown": null,
+        "strong": false,
+        "system": "pypi",
+        "transitive": 0,
+        "unknown": 0,
+        "weak_direct": 0,
+        "weak_share_of_known": 0.0,
+        "weak_transitive": 0,
+        "weak_without_advisory": 0,
+        "with_advisory": 0
+      },
+      {
+        "dependencies": 14,
+        "direct": 9,
+        "root": "pypi:celery@5.7.0",
+        "root_score": 7.1,
+        "root_unknown": null,
+        "strong": true,
+        "system": "pypi",
+        "transitive": 5,
+        "unknown": 2,
+        "weak_direct": 2,
+        "weak_share_of_known": 0.3333,
+        "weak_transitive": 2,
+        "weak_without_advisory": 4,
+        "with_advisory": 0
+      },
+      {
+        "dependencies": 6,
+        "direct": 3,
+        "root": "pypi:boto3@1.44.23",
+        "root_score": 7.4,
+        "root_unknown": null,
+        "strong": true,
+        "system": "pypi",
+        "transitive": 3,
+        "unknown": 0,
+        "weak_direct": 0,
+        "weak_share_of_known": 0.1667,
+        "weak_transitive": 1,
+        "weak_without_advisory": 1,
+        "with_advisory": 0
+      },
+      {
+        "dependencies": 67,
+        "direct": 28,
+        "root": "npm:express@5.3.0",
+        "root_score": 8.9,
+        "root_unknown": null,
+        "strong": true,
+        "system": "npm",
+        "transitive": 39,
+        "unknown": 16,
+        "weak_direct": 6,
+        "weak_share_of_known": 0.4314,
+        "weak_transitive": 16,
+        "weak_without_advisory": 22,
+        "with_advisory": 0
+      },
+      {
+        "dependencies": 61,
+        "direct": 16,
+        "root": "npm:webpack@5.113.0",
+        "root_score": 6.9,
+        "root_unknown": null,
+        "strong": false,
+        "system": "npm",
+        "transitive": 45,
+        "unknown": 6,
+        "weak_direct": 6,
+        "weak_share_of_known": 0.7091,
+        "weak_transitive": 33,
+        "weak_without_advisory": 39,
+        "with_advisory": 0
+      },
+      {
+        "dependencies": 75,
+        "direct": 30,
+        "root": "npm:eslint@10.17.0",
+        "root_score": 6.6,
+        "root_unknown": null,
+        "strong": false,
+        "system": "npm",
+        "transitive": 45,
+        "unknown": 25,
+        "weak_direct": 14,
+        "weak_share_of_known": 0.78,
+        "weak_transitive": 25,
+        "weak_without_advisory": 39,
+        "with_advisory": 0
+      },
+      {
+        "dependencies": 323,
+        "direct": 4,
+        "root": "npm:jest@30.5.2",
+        "root_score": null,
+        "root_unknown": "no_scorecard",
+        "strong": false,
+        "system": "npm",
+        "transitive": 319,
+        "unknown": 84,
+        "weak_direct": 1,
+        "weak_share_of_known": 0.6485,
+        "weak_transitive": 154,
+        "weak_without_advisory": 155,
+        "with_advisory": 4
+      },
+      {
+        "dependencies": 28,
+        "direct": 3,
+        "root": "npm:axios@1.22.0",
+        "root_score": 7.4,
+        "root_unknown": null,
+        "strong": true,
+        "system": "npm",
+        "transitive": 25,
+        "unknown": 9,
+        "weak_direct": 2,
+        "weak_share_of_known": 0.7895,
+        "weak_transitive": 13,
+        "weak_without_advisory": 15,
+        "with_advisory": 0
+      },
+      {
+        "dependencies": 24,
+        "direct": 16,
+        "root": "npm:mocha@12.0.3",
+        "root_score": 6.2,
+        "root_unknown": null,
+        "strong": false,
+        "system": "npm",
+        "transitive": 8,
+        "unknown": 0,
+        "weak_direct": 10,
+        "weak_share_of_known": 0.5833,
+        "weak_transitive": 4,
+        "weak_without_advisory": 14,
+        "with_advisory": 2
+      },
+      {
+        "dependencies": 62,
+        "direct": 16,
+        "root": "npm:next@16.5.1",
+        "root_score": 6.2,
+        "root_unknown": null,
+        "strong": false,
+        "system": "npm",
+        "transitive": 46,
+        "unknown": 24,
+        "weak_direct": 1,
+        "weak_share_of_known": 0.1316,
+        "weak_transitive": 4,
+        "weak_without_advisory": 5,
+        "with_advisory": 0
+      },
+      {
+        "dependencies": 41,
+        "direct": 7,
+        "root": "npm:vite@8.4.2",
+        "root_score": 6.8,
+        "root_unknown": null,
+        "strong": false,
+        "system": "npm",
+        "transitive": 34,
+        "unknown": 33,
+        "weak_direct": 1,
+        "weak_share_of_known": 0.625,
+        "weak_transitive": 4,
+        "weak_without_advisory": 5,
+        "with_advisory": 0
+      }
+    ],
+    "summary": {
+      "all_roots": {
+        "inherit_weak": 11,
+        "inherit_weak_only_via_transitive": 1,
+        "median_weak_share_of_known": 0.3823,
+        "roots": 16,
+        "roots_with_dependencies": 16,
+        "weak_dependency_versions": 300,
+        "weak_without_any_advisory": 300,
+        "weak_without_any_advisory_share": 1.0
+      },
+      "strong_roots": {
+        "inherit_weak": 4,
+        "inherit_weak_only_via_transitive": 1,
+        "median_weak_share_of_known": 0.1667,
+        "roots": 7,
+        "roots_with_dependencies": 7,
+        "weak_dependency_versions": 42,
+        "weak_without_any_advisory": 42,
+        "weak_without_any_advisory_share": 1.0
+      },
+      "strong_roots/npm": {
+        "inherit_weak": 2,
+        "inherit_weak_only_via_transitive": 0,
+        "median_weak_share_of_known": 0.6104,
+        "roots": 2,
+        "roots_with_dependencies": 2,
+        "weak_dependency_versions": 37,
+        "weak_without_any_advisory": 37,
+        "weak_without_any_advisory_share": 1.0
+      },
+      "strong_roots/pypi": {
+        "inherit_weak": 2,
+        "inherit_weak_only_via_transitive": 1,
+        "median_weak_share_of_known": 0.0,
+        "roots": 5,
+        "roots_with_dependencies": 5,
+        "weak_dependency_versions": 5,
+        "weak_without_any_advisory": 5,
+        "weak_without_any_advisory_share": 1.0
+      }
+    }
+  },
+  "q3_shared_weak": {
+    "cross_ecosystem_repositories": [],
+    "top_package_versions": [
+      {
+        "advisories": 0,
+        "package": "npm:debug@4.4.3",
+        "repo": "github.com/debug-js/debug",
+        "roots": 5,
+        "score": 2.8,
+        "systems": [
+          "npm"
+        ]
+      },
+      {
+        "advisories": 0,
+        "package": "npm:picocolors@1.1.1",
+        "repo": "github.com/alexeyraspopov/picocolors",
+        "roots": 5,
+        "score": 3.2,
+        "systems": [
+          "npm"
+        ]
+      },
+      {
+        "advisories": 0,
+        "package": "npm:has-flag@4.0.0",
+        "repo": "github.com/sindresorhus/has-flag",
+        "roots": 3,
+        "score": 3.5,
+        "systems": [
+          "npm"
+        ]
+      },
+      {
+        "advisories": 0,
+        "package": "npm:supports-color@8.1.1",
+        "repo": "github.com/chalk/supports-color",
+        "roots": 3,
+        "score": 3.7,
+        "systems": [
+          "npm"
+        ]
+      },
+      {
+        "advisories": 0,
+        "package": "npm:detect-libc@2.1.2",
+        "repo": "github.com/lovell/detect-libc",
+        "roots": 3,
+        "score": 3.8,
+        "systems": [
+          "npm"
+        ]
+      },
+      {
+        "advisories": 0,
+        "package": "npm:caniuse-lite@1.0.30001833",
+        "repo": "github.com/browserslist/caniuse-lite",
+        "roots": 3,
+        "score": 4.5,
+        "systems": [
+          "npm"
+        ]
+      },
+      {
+        "advisories": 0,
+        "package": "npm:imurmurhash@0.1.4",
+        "repo": "github.com/jensyt/imurmurhash-js",
+        "roots": 2,
+        "score": 2.0,
+        "systems": [
+          "npm"
+        ]
+      },
+      {
+        "advisories": 0,
+        "package": "npm:fast-json-stable-stringify@2.1.0",
+        "repo": "github.com/epoberezkin/fast-json-stable-stringify",
+        "roots": 2,
+        "score": 2.2,
+        "systems": [
+          "npm"
+        ]
+      },
+      {
+        "advisories": 0,
+        "package": "npm:fast-deep-equal@3.1.3",
+        "repo": "github.com/epoberezkin/fast-deep-equal",
+        "roots": 2,
+        "score": 2.3,
+        "systems": [
+          "npm"
+        ]
+      },
+      {
+        "advisories": 0,
+        "package": "npm:merge-stream@2.0.0",
+        "repo": "github.com/grncdr/merge-stream",
+        "roots": 2,
+        "score": 2.5,
+        "systems": [
+          "npm"
+        ]
+      }
+    ],
+    "top_repositories": [
+      {
+        "package_versions": 1,
+        "repo": "github.com/debug-js/debug",
+        "roots": 5,
+        "score": 2.8,
+        "systems": [
+          "npm"
+        ]
+      },
+      {
+        "package_versions": 1,
+        "repo": "github.com/alexeyraspopov/picocolors",
+        "roots": 5,
+        "score": 3.2,
+        "systems": [
+          "npm"
+        ]
+      },
+      {
+        "package_versions": 1,
+        "repo": "github.com/sindresorhus/has-flag",
+        "roots": 3,
+        "score": 3.5,
+        "systems": [
+          "npm"
+        ]
+      },
+      {
+        "package_versions": 2,
+        "repo": "github.com/chalk/supports-color",
+        "roots": 3,
+        "score": 3.7,
+        "systems": [
+          "npm"
+        ]
+      },
+      {
+        "package_versions": 1,
+        "repo": "github.com/lovell/detect-libc",
+        "roots": 3,
+        "score": 3.8,
+        "systems": [
+          "npm"
+        ]
+      },
+      {
+        "package_versions": 1,
+        "repo": "github.com/browserslist/caniuse-lite",
+        "roots": 3,
+        "score": 4.5,
+        "systems": [
+          "npm"
+        ]
+      },
+      {
+        "package_versions": 1,
+        "repo": "github.com/jensyt/imurmurhash-js",
+        "roots": 2,
+        "score": 2.0,
+        "systems": [
+          "npm"
+        ]
+      },
+      {
+        "package_versions": 1,
+        "repo": "github.com/epoberezkin/fast-json-stable-stringify",
+        "roots": 2,
+        "score": 2.2,
+        "systems": [
+          "npm"
+        ]
+      },
+      {
+        "package_versions": 1,
+        "repo": "github.com/epoberezkin/fast-deep-equal",
+        "roots": 2,
+        "score": 2.3,
+        "systems": [
+          "npm"
+        ]
+      },
+      {
+        "package_versions": 1,
+        "repo": "github.com/grncdr/merge-stream",
+        "roots": 2,
+        "score": 2.5,
+        "systems": [
+          "npm"
+        ]
+      }
+    ],
+    "weak_package_versions": 233
+  },
+  "threshold_sensitivity": {
+    "ecosystems": [
+      "npm",
+      "pypi"
+    ],
+    "excluded_note": "crates.io is not included in this snapshot.",
+    "rows": [
+      {
+        "all_roots": {
+          "inherit_weak": 10,
+          "inherit_weak_only_via_transitive": 2,
+          "median_weak_share_of_known": 0.2083,
+          "roots": 16,
+          "roots_with_dependencies": 16,
+          "weak_dependency_versions": 239,
+          "weak_without_any_advisory": 239,
+          "weak_without_any_advisory_share": 1.0
+        },
+        "strong_roots": {
+          "inherit_weak": 4,
+          "inherit_weak_only_via_transitive": 1,
+          "median_weak_share_of_known": 0.1667,
+          "roots": 7,
+          "roots_with_dependencies": 7,
+          "weak_dependency_versions": 37,
+          "weak_without_any_advisory": 37,
+          "weak_without_any_advisory_share": 1.0
+        },
+        "strong_roots_by_system": {
+          "npm": {
+            "inherit_weak": 2,
+            "inherit_weak_only_via_transitive": 0,
+            "median_weak_share_of_known": 0.5382,
+            "roots": 2,
+            "roots_with_dependencies": 2,
+            "weak_dependency_versions": 33,
+            "weak_without_any_advisory": 33,
+            "weak_without_any_advisory_share": 1.0
+          },
+          "pypi": {
+            "inherit_weak": 2,
+            "inherit_weak_only_via_transitive": 1,
+            "median_weak_share_of_known": 0.0,
+            "roots": 5,
+            "roots_with_dependencies": 5,
+            "weak_dependency_versions": 4,
+            "weak_without_any_advisory": 4,
+            "weak_without_any_advisory_share": 1.0
+          }
+        },
+        "unique_weak_packages": 188,
+        "weak_below": 4.0
+      },
+      {
+        "all_roots": {
+          "inherit_weak": 11,
+          "inherit_weak_only_via_transitive": 1,
+          "median_weak_share_of_known": 0.3823,
+          "roots": 16,
+          "roots_with_dependencies": 16,
+          "weak_dependency_versions": 300,
+          "weak_without_any_advisory": 300,
+          "weak_without_any_advisory_share": 1.0
+        },
+        "strong_roots": {
+          "inherit_weak": 4,
+          "inherit_weak_only_via_transitive": 1,
+          "median_weak_share_of_known": 0.1667,
+          "roots": 7,
+          "roots_with_dependencies": 7,
+          "weak_dependency_versions": 42,
+          "weak_without_any_advisory": 42,
+          "weak_without_any_advisory_share": 1.0
+        },
+        "strong_roots_by_system": {
+          "npm": {
+            "inherit_weak": 2,
+            "inherit_weak_only_via_transitive": 0,
+            "median_weak_share_of_known": 0.6104,
+            "roots": 2,
+            "roots_with_dependencies": 2,
+            "weak_dependency_versions": 37,
+            "weak_without_any_advisory": 37,
+            "weak_without_any_advisory_share": 1.0
+          },
+          "pypi": {
+            "inherit_weak": 2,
+            "inherit_weak_only_via_transitive": 1,
+            "median_weak_share_of_known": 0.0,
+            "roots": 5,
+            "roots_with_dependencies": 5,
+            "weak_dependency_versions": 5,
+            "weak_without_any_advisory": 5,
+            "weak_without_any_advisory_share": 1.0
+          }
+        },
+        "unique_weak_packages": 233,
+        "weak_below": 5.0
+      },
+      {
+        "all_roots": {
+          "inherit_weak": 13,
+          "inherit_weak_only_via_transitive": 0,
+          "median_weak_share_of_known": 0.5662,
+          "roots": 16,
+          "roots_with_dependencies": 16,
+          "weak_dependency_versions": 364,
+          "weak_without_any_advisory": 361,
+          "weak_without_any_advisory_share": 0.9918
+        },
+        "strong_roots": {
+          "inherit_weak": 5,
+          "inherit_weak_only_via_transitive": 0,
+          "median_weak_share_of_known": 0.4,
+          "roots": 7,
+          "roots_with_dependencies": 7,
+          "weak_dependency_versions": 56,
+          "weak_without_any_advisory": 56,
+          "weak_without_any_advisory_share": 1.0
+        },
+        "strong_roots_by_system": {
+          "npm": {
+            "inherit_weak": 2,
+            "inherit_weak_only_via_transitive": 0,
+            "median_weak_share_of_known": 0.7219,
+            "roots": 2,
+            "roots_with_dependencies": 2,
+            "weak_dependency_versions": 45,
+            "weak_without_any_advisory": 45,
+            "weak_without_any_advisory_share": 1.0
+          },
+          "pypi": {
+            "inherit_weak": 3,
+            "inherit_weak_only_via_transitive": 0,
+            "median_weak_share_of_known": 0.3333,
+            "roots": 5,
+            "roots_with_dependencies": 5,
+            "weak_dependency_versions": 11,
+            "weak_without_any_advisory": 11,
+            "weak_without_any_advisory_share": 1.0
+          }
+        },
+        "unique_weak_packages": 283,
+        "weak_below": 6.0
+      }
+    ]
+  }
+}

@@ -6,8 +6,9 @@ import datetime as dt
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Callable
+from urllib.parse import quote
 
-from . import __version__, clients
+from . import __version__, clients, sbom
 from .clients import FetchError, Fetcher
 
 SNAPSHOT_SCHEMA = 1
@@ -51,16 +52,77 @@ def collect_snapshot(
     stamp = (now or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     root_entries: list[dict[str, Any]] = []
-    skipped: list[dict[str, str]] = []
+    skipped: list[dict[str, Any]] = []
     for system, name in roots:
+        pkg_endpoint = clients.package_url(system, name)
         try:
             version = clients.default_version(fetcher, system, name)
-            graph = clients.dependency_graph(fetcher, system, name, version) if version else None
         except FetchError as exc:
-            skipped.append({"system": system, "name": name, "reason": f"fetch error: {exc}"})
+            entry: dict[str, Any] = {
+                "system": system,
+                "name": name,
+                "stage": "package_lookup",
+                "endpoint": pkg_endpoint,
+                "reason": f"package lookup fetch error: {exc}",
+            }
+            if exc.code is not None:
+                entry["http_status"] = exc.code
+            if exc.response_body:
+                entry["response_body"] = exc.response_body[:500]
+            skipped.append(entry)
             continue
-        if not version or not graph or not graph["nodes"]:
-            skipped.append({"system": system, "name": name, "reason": "no resolved dependency graph"})
+        if not version:
+            skipped.append(
+                {
+                    "system": system,
+                    "name": name,
+                    "stage": "package_lookup",
+                    "endpoint": pkg_endpoint,
+                    "reason": "no default version resolved",
+                }
+            )
+            continue
+
+        root_purl = sbom.purl(system, name, version)
+        dep_endpoint = f"{pkg_endpoint}/versions/{quote(version, safe='')}:dependencies"
+        try:
+            graph, diag = clients.dependency_graph_with_status(fetcher, system, name, version)
+        except FetchError as exc:
+            entry = {
+                "system": system,
+                "name": name,
+                "version": version,
+                "purl": root_purl,
+                "stage": "dependency_graph",
+                "endpoint": dep_endpoint,
+                "reason": f"dependency graph fetch error: {exc}",
+            }
+            if exc.code is not None:
+                entry["http_status"] = exc.code
+            if exc.response_body:
+                entry["response_body"] = exc.response_body[:500]
+            skipped.append(entry)
+            continue
+        if not graph or not graph["nodes"]:
+            http_status = diag.get("http_status") if diag else 200
+            reason = (
+                f"dependency graph unavailable (HTTP {http_status})"
+                if diag and http_status == 404
+                else "no resolved dependency graph"
+            )
+            skipped.append(
+                {
+                    "system": system,
+                    "name": name,
+                    "version": version,
+                    "purl": root_purl,
+                    "stage": "dependency_graph",
+                    "endpoint": diag["endpoint"] if diag else dep_endpoint,
+                    "http_status": http_status,
+                    "response_body": diag.get("response_body") if diag else None,
+                    "reason": reason,
+                }
+            )
             continue
         depths = _depths(len(graph["nodes"]), graph["edges"])
         keys = [pkg_key(n["system"], n["name"], n["version"]) for n in graph["nodes"]]

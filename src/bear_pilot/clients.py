@@ -28,10 +28,18 @@ OSV_ECOSYSTEM = {"pypi": "PyPI", "npm": "npm", "go": "Go"}
 class FetchError(RuntimeError):
     """A request failed for a reason other than 404, after retries."""
 
-    def __init__(self, message: str, *, code: int | None = None, rate_limited: bool = False) -> None:
+    def __init__(
+        self,
+        message: str,
+        *,
+        code: int | None = None,
+        rate_limited: bool = False,
+        response_body: str | None = None,
+    ) -> None:
         super().__init__(message)
         self.code = code
         self.rate_limited = rate_limited
+        self.response_body = response_body
 
 
 class Fetcher:
@@ -40,24 +48,27 @@ class Fetcher:
         self.backoff = backoff
         self.timeout = timeout
 
-    def _send(
+    def _send_raw(
         self,
         req: urllib.request.Request,
         *,
         retry_codes: tuple[int, ...] = (429, 500, 502, 503, 504),
-    ) -> Any:
+    ) -> tuple[int, Any, str | None]:
         last: Exception | None = None
         last_code: int | None = None
         last_rate_limited = False
+        last_body: str | None = None
         for attempt in range(self.retries + 1):
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-                    return json.loads(resp.read().decode("utf-8"))
+                    return getattr(resp, "status", 200), json.loads(resp.read().decode("utf-8")), None
             except urllib.error.HTTPError as exc:
+                body_text = exc.read().decode("utf-8", errors="replace").strip()[:500]
                 if exc.code == 404:
-                    return None
+                    return 404, None, body_text or None
                 last = exc
                 last_code = exc.code
+                last_body = body_text or None
                 remaining = exc.headers.get("X-RateLimit-Remaining") if exc.headers else None
                 last_rate_limited = exc.code == 429 or (exc.code == 403 and remaining == "0")
                 if exc.code not in retry_codes:
@@ -66,8 +77,32 @@ class Fetcher:
                 last = exc
                 last_code = None
                 last_rate_limited = False
+                last_body = None
             time.sleep(self.backoff**attempt)
-        raise FetchError(f"{req.full_url}: {last}", code=last_code, rate_limited=last_rate_limited)
+        raise FetchError(
+            f"{req.full_url}: {last}",
+            code=last_code,
+            rate_limited=last_rate_limited,
+            response_body=last_body,
+        )
+
+    def _send(
+        self,
+        req: urllib.request.Request,
+        *,
+        retry_codes: tuple[int, ...] = (429, 500, 502, 503, 504),
+    ) -> Any:
+        return self._send_raw(req, retry_codes=retry_codes)[1]
+
+    def get_with_status(
+        self,
+        url: str,
+        *,
+        headers: dict[str, str] | None = None,
+        retry_codes: tuple[int, ...] = (429, 500, 502, 503, 504),
+    ) -> tuple[int, Any, str | None]:
+        merged_headers = {"User-Agent": USER_AGENT, **(headers or {})}
+        return self._send_raw(urllib.request.Request(url, headers=merged_headers), retry_codes=retry_codes)
 
     def request(
         self,
@@ -97,6 +132,10 @@ def _pkg_url(system: str, name: str) -> str:
     return f"{DEPS_DEV}/systems/{system}/packages/{quote(name, safe='')}"
 
 
+def package_url(system: str, name: str) -> str:
+    return _pkg_url(system, name)
+
+
 def default_version(f: Fetcher, system: str, name: str) -> str | None:
     data = f.get(_pkg_url(system, name))
     if not data or not data.get("versions"):
@@ -107,11 +146,7 @@ def default_version(f: Fetcher, system: str, name: str) -> str | None:
     return data["versions"][-1]["versionKey"]["version"]
 
 
-def dependency_graph(f: Fetcher, system: str, name: str, version: str) -> dict[str, Any] | None:
-    """Resolved graph: ``nodes`` (system/name/version/relation/errors) and ``edges`` (index pairs)."""
-    data = f.get(f"{_pkg_url(system, name)}/versions/{quote(version, safe='')}:dependencies")
-    if not data:
-        return None
+def _parse_dependency_graph(data: dict[str, Any]) -> dict[str, Any]:
     nodes = []
     for n in data.get("nodes", []):
         vk = n["versionKey"]
@@ -126,6 +161,31 @@ def dependency_graph(f: Fetcher, system: str, name: str, version: str) -> dict[s
         )
     edges = [[e["fromNode"], e["toNode"]] for e in data.get("edges", [])]
     return {"nodes": nodes, "edges": edges}
+
+
+def dependency_graph(f: Fetcher, system: str, name: str, version: str) -> dict[str, Any] | None:
+    """Resolved graph: ``nodes`` (system/name/version/relation/errors) and ``edges`` (index pairs)."""
+    graph, _ = dependency_graph_with_status(f, system, name, version)
+    return graph
+
+
+def dependency_graph_with_status(
+    f: Fetcher, system: str, name: str, version: str
+) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
+    """Return ``(graph, None)`` on success or ``(None, diagnostic)`` when empty/404."""
+    endpoint = f"{_pkg_url(system, name)}/versions/{quote(version, safe='')}:dependencies"
+    if hasattr(f, "get_with_status"):
+        status, data, body = f.get_with_status(endpoint)
+    else:
+        data = f.get(endpoint)
+        status = 200 if data is not None else 404
+        body = None
+        if data is None and hasattr(f, "not_found_bodies"):
+            raw_body = f.not_found_bodies.get(endpoint)
+            body = raw_body[:500] if isinstance(raw_body, str) else None
+    if not data:
+        return None, {"endpoint": endpoint, "http_status": status, "response_body": body}
+    return _parse_dependency_graph(data), None
 
 
 def parse_github_repo(project_id: str) -> tuple[str, str] | None:
