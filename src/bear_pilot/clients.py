@@ -78,7 +78,8 @@ class Fetcher:
                 last_code = None
                 last_rate_limited = False
                 last_body = None
-            time.sleep(self.backoff**attempt)
+            if attempt < self.retries:
+                time.sleep(self.backoff**attempt)
         raise FetchError(
             f"{req.full_url}: {last}",
             code=last_code,
