@@ -377,7 +377,7 @@ def threshold_sensitivity(
 
 
 def analyze(snapshot: dict[str, Any], weak_below: float = WEAK_BELOW, strong_from: float = STRONG_FROM) -> dict[str, Any]:
-    return {
+    results: dict[str, Any] = {
         "parameters": {"weak_below": weak_below, "strong_from": strong_from},
         "collected_at": snapshot["meta"]["collected_at"],
         "coverage": coverage(snapshot),
@@ -387,3 +387,12 @@ def analyze(snapshot: dict[str, Any], weak_below: float = WEAK_BELOW, strong_fro
         "depth_breakdown": depth_breakdown(snapshot, weak_below),
         "threshold_sensitivity": threshold_sensitivity(snapshot, strong_from=strong_from),
     }
+    osv_status = snapshot.get("meta", {}).get("osv_status")
+    if osv_status != "ok":
+        status_label = osv_status if osv_status else "missing"
+        results["osv_status"] = status_label
+        results["osv_warning"] = (
+            f"OSV advisory data is unavailable or incomplete (osv_status={status_label}); "
+            "0-advisory counts must not be interpreted as confirmed absence of vulnerabilities."
+        )
+    return results

@@ -326,12 +326,22 @@ def test_fetcher_retries_transient_errors_then_succeeds(monkeypatch):
 
 
 def test_fetcher_raises_instead_of_reporting_no_data_when_service_keeps_failing(monkeypatch):
+    sleeps: list[float] = []
+
     def fake_urlopen(req, timeout):
         raise _http_error(500)
 
     monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+    monkeypatch.setattr("bear_pilot.clients.time.sleep", sleeps.append)
     with pytest.raises(FetchError):
-        Fetcher(retries=2, backoff=0).get("http://x")
+        Fetcher(retries=2, backoff=1.5).get("http://x")
+    # 3 total attempts (initial + 2 retries): sleep only between attempts, never after the final failure.
+    assert len(sleeps) == 2
+
+    sleeps.clear()
+    with pytest.raises(FetchError):
+        Fetcher(retries=0, backoff=1.5).get("http://x")
+    assert sleeps == []
 
 
 def test_fetcher_does_not_retry_client_errors(monkeypatch):

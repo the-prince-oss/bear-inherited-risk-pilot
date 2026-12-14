@@ -137,3 +137,27 @@ def test_threshold_sensitivity_reuses_metrics_and_respects_boundaries(snapshot):
     assert by_t[6.0]["unique_weak_packages"] == 3
     assert by_t[6.0]["strong_roots_by_system"]["pypi"]["inherit_weak"] == 1
     assert by_t[6.0]["strong_roots_by_system"]["npm"]["inherit_weak"] == 1
+
+
+def test_osv_status_visibility_in_analyze_and_report(snapshot):
+    from bear_pilot import report
+
+    ok_res = an.analyze(snapshot)
+    assert "osv_status" not in ok_res
+    assert "osv_warning" not in ok_res
+    assert "Warning:" not in report.render(ok_res)
+
+    snapshot["meta"]["osv_status"] = "error: 503 Service Unavailable"
+    err_res = an.analyze(snapshot)
+    assert err_res["osv_status"] == "error: 503 Service Unavailable"
+    assert "unavailable or incomplete" in err_res["osv_warning"]
+    assert "0-advisory counts must not be interpreted" in err_res["osv_warning"]
+    rendered_err = report.render(err_res)
+    assert "> **Warning:**" in rendered_err
+    assert "error: 503 Service Unavailable" in rendered_err
+
+    del snapshot["meta"]["osv_status"]
+    missing_res = an.analyze(snapshot)
+    assert missing_res["osv_status"] == "missing"
+    assert "osv_status=missing" in missing_res["osv_warning"]
+    assert "> **Warning:**" in report.render(missing_res)

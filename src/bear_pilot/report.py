@@ -22,6 +22,10 @@ def render(results: dict[str, Any]) -> str:
         "",
         f"Snapshot collected: `{results['collected_at']}`. Weak = Scorecard aggregate < {p['weak_below']}; "
         f"strong root = Scorecard aggregate >= {p['strong_from']}. Unknowns are never counted as weak or healthy.",
+    ]
+    if results.get("osv_warning"):
+        out += ["", f"> **Warning:** {results['osv_warning']}"]
+    out += [
         "",
         "## Coverage (what could be scored)",
         "",

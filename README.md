@@ -6,7 +6,15 @@ Empirical pilot for [OpenSSF WG BEAR](https://github.com/ossf/wg-bear) measuring
 2. **Q2 — Strong roots inheriting weak dependencies:** Do well-scored root packages (Scorecard `>= 7.0`) still inherit weak dependencies (`< 5.0`) — including transitively — even when OSV shows zero advisories?
 3. **Q3 — Shared weak dependencies (blast radius):** Which low-scoring dependencies appear across the most root ecosystems/graphs?
 
-## Snapshot Findings (`2026-12-12T20:09:16Z`)
+## Snapshot Findings (`2026-12-14T04:21:53Z` — v0.4)
+
+From [`data/snapshot-2026-12-14.json`](data/snapshot-2026-12-14.json), [`reports/v0.4/report.md`](reports/v0.4/report.md), and [`data/sboms-2026-12-14/`](data/sboms-2026-12-14/):
+- **Resolved graphs:** `16` roots (`8` PyPI, `8` npm), `632` unique package versions, `360` unique GitHub repositories (`360/360` resolved via the GitHub API for canonical casing/transfers; `300` Scorecard `ok`, `60` `not_found`, `0` errors; `osv_status: ok`).
+- **Unresolved Go graphs (`meta.skipped_roots`):** All `8` Go modules resolved their default version via `api.deps.dev/v3` package lookup (`HTTP 200`), but each corresponding `GetDependencies` request returned `HTTP 404` (`dependencies not found`). Go transitive graph resolution is therefore unavailable via `deps.dev` `GetDependencies` in this pilot and requires a native Go resolver.
+- **Scorecard coverage:** `83.0%` (`39/47`) for PyPI package versions; `68.5%` (`401/585`) for npm (`1` had no GitHub repo, `183` had no Scorecard).
+- **Strong roots & OSV blind spot:** `4/7` strong roots (`>= 7.0`) inherit weak dependencies (`< 5.0`), including `1` (`pypi:boto3@1.44.23`, score `7.4`) only transitively; `100.0%` (`300/300` across all roots, `42/42` across strong roots) of weak-dependency inheritances carry `0` OSV advisories. `233` unique weak package versions appear in total (largest blast radius: `npm:debug@4.4.3` at `2.8` and `npm:picocolors@1.1.1` at `3.2`, `5` roots each).
+
+## Historical Baseline (`2026-12-12T20:09:16Z`)
 
 From `roots.json` (24 candidate roots across `pypi`, `npm`, `go`):
 - **Resolved graphs:** `14` roots (`7` PyPI, `7` npm), `570` unique package versions, `321` unique GitHub repositories.
