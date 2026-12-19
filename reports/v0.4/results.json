@@ -1,4 +1,147 @@
 {
+  "baseline_comparison": {
+    "by_tier": [
+      {
+        "inherit_weak": 4,
+        "inherit_weak_share": 0.5714,
+        "median_deps": 6,
+        "median_weak_share_of_known": 0.1667,
+        "per_dep_weak_rate": 0.4242,
+        "roots": 7,
+        "roots_with_dependencies": 7,
+        "tier": "7+",
+        "total_deps": 128,
+        "total_known_deps": 99,
+        "total_weak_deps": 42
+      },
+      {
+        "inherit_weak": 6,
+        "inherit_weak_share": 0.8571,
+        "median_deps": 41,
+        "median_weak_share_of_known": 0.5833,
+        "per_dep_weak_rate": 0.5787,
+        "roots": 7,
+        "roots_with_dependencies": 7,
+        "tier": "5 to <7",
+        "total_deps": 266,
+        "total_known_deps": 178,
+        "total_weak_deps": 103
+      },
+      {
+        "inherit_weak": 0,
+        "inherit_weak_share": null,
+        "median_deps": null,
+        "median_weak_share_of_known": null,
+        "per_dep_weak_rate": null,
+        "roots": 0,
+        "roots_with_dependencies": 0,
+        "tier": "<5",
+        "total_deps": 0,
+        "total_known_deps": 0,
+        "total_weak_deps": 0
+      },
+      {
+        "inherit_weak": 1,
+        "inherit_weak_share": 0.5,
+        "median_deps": 166.5,
+        "median_weak_share_of_known": 0.3242,
+        "per_dep_weak_rate": 0.6301,
+        "roots": 2,
+        "roots_with_dependencies": 2,
+        "tier": "unknown",
+        "total_deps": 333,
+        "total_known_deps": 246,
+        "total_weak_deps": 155
+      }
+    ],
+    "by_tree_size": [
+      {
+        "bucket": "<=15 deps",
+        "inherit_weak": 2,
+        "inherit_weak_share": 0.4,
+        "median_deps": 6,
+        "median_weak_share_of_known": 0.0,
+        "per_dep_weak_rate": 0.1724,
+        "roots": 5,
+        "roots_with_dependencies": 5,
+        "tier": "7+",
+        "total_deps": 33,
+        "total_known_deps": 29,
+        "total_weak_deps": 5
+      },
+      {
+        "bucket": "<=15 deps",
+        "inherit_weak": 1,
+        "inherit_weak_share": 0.5,
+        "median_deps": 1.5,
+        "median_weak_share_of_known": 0.25,
+        "per_dep_weak_rate": 0.3333,
+        "roots": 2,
+        "roots_with_dependencies": 2,
+        "tier": "5 to <7",
+        "total_deps": 3,
+        "total_known_deps": 3,
+        "total_weak_deps": 1
+      },
+      {
+        "bucket": "<=15 deps",
+        "inherit_weak": 0,
+        "inherit_weak_share": 0.0,
+        "median_deps": 10,
+        "median_weak_share_of_known": 0.0,
+        "per_dep_weak_rate": 0.0,
+        "roots": 1,
+        "roots_with_dependencies": 1,
+        "tier": "unknown",
+        "total_deps": 10,
+        "total_known_deps": 7,
+        "total_weak_deps": 0
+      },
+      {
+        "bucket": ">15 deps",
+        "inherit_weak": 2,
+        "inherit_weak_share": 1.0,
+        "median_deps": 47.5,
+        "median_weak_share_of_known": 0.6104,
+        "per_dep_weak_rate": 0.5286,
+        "roots": 2,
+        "roots_with_dependencies": 2,
+        "tier": "7+",
+        "total_deps": 95,
+        "total_known_deps": 70,
+        "total_weak_deps": 37
+      },
+      {
+        "bucket": ">15 deps",
+        "inherit_weak": 5,
+        "inherit_weak_share": 1.0,
+        "median_deps": 61,
+        "median_weak_share_of_known": 0.625,
+        "per_dep_weak_rate": 0.5829,
+        "roots": 5,
+        "roots_with_dependencies": 5,
+        "tier": "5 to <7",
+        "total_deps": 263,
+        "total_known_deps": 175,
+        "total_weak_deps": 102
+      },
+      {
+        "bucket": ">15 deps",
+        "inherit_weak": 1,
+        "inherit_weak_share": 1.0,
+        "median_deps": 323,
+        "median_weak_share_of_known": 0.6485,
+        "per_dep_weak_rate": 0.6485,
+        "roots": 1,
+        "roots_with_dependencies": 1,
+        "tier": "unknown",
+        "total_deps": 323,
+        "total_known_deps": 239,
+        "total_weak_deps": 155
+      }
+    ],
+    "size_cutoff": 15
+  },
   "collected_at": "2026-12-14T04:21:53Z",
   "coverage": {
     "npm": {

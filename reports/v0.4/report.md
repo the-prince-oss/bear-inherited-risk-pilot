@@ -143,3 +143,25 @@ Strong roots by ecosystem:
 | pypi | 4.0 | 2/5 | 1 | 0.0% | 4/4 (100.0%) |
 | pypi | 5.0 | 2/5 | 1 | 0.0% | 5/5 (100.0%) |
 | pypi | 6.0 | 3/5 | 0 | 33.3% | 11/11 (100.0%) |
+
+## Baseline & tree-size comparison (WG BEAR #69)
+
+Root Scorecard tiers side by side (16-root exploratory sample; deep splits are small-n):
+
+| root tier | roots | inherit >=1 weak | median deps | weak / scored deps | median root weak share |
+|---|---|---|---|---|---|
+| 7+ | 7 | 4/7 (57.1%) | 6 | 42/99 (42.4%) | 16.7% |
+| 5 to <7 | 7 | 6/7 (85.7%) | 41 | 103/178 (57.9%) | 58.3% |
+| <5 | 0 | 0/0 | n/a | 0/0 | n/a |
+| unknown | 2 | 1/2 (50.0%) | 166.5 | 155/246 (63.0%) | 32.4% |
+
+By tree size (`<=15` vs `>15` deps):
+
+| tree size | root tier | roots | inherit >=1 weak | median deps | weak / scored deps |
+|---|---|---|---|---|---|
+| <=15 deps | 7+ | 5 | 2/5 | 6 | 5/29 (17.2%) |
+| <=15 deps | 5 to <7 | 2 | 1/2 | 1.5 | 1/3 (33.3%) |
+| <=15 deps | unknown | 1 | 0/1 | 10 | 0/7 (0.0%) |
+| >15 deps | 7+ | 2 | 2/2 | 47.5 | 37/70 (52.9%) |
+| >15 deps | 5 to <7 | 5 | 5/5 | 61 | 102/175 (58.3%) |
+| >15 deps | unknown | 1 | 1/1 | 323 | 155/239 (64.8%) |

@@ -198,6 +198,67 @@ def root_inheritance(
     return {"per_root": rows, "summary": summary}
 
 
+def _tier_of(score: float | None, strong_from: float = STRONG_FROM) -> str:
+    if score is None:
+        return "unknown"
+    if score >= strong_from:
+        return f"{strong_from:g}+"
+    if score >= 5.0:
+        return f"5 to <{strong_from:g}"
+    return "<5"
+
+
+def baseline_and_tree_size(
+    snapshot: dict[str, Any],
+    weak_below: float = WEAK_BELOW,
+    strong_from: float = STRONG_FROM,
+    size_cutoff: int = 15,
+) -> dict[str, Any]:
+    """Compare weak-dep inheritance across root Scorecard tiers and tree sizes (WG BEAR #69)."""
+    per_root = root_inheritance(snapshot, weak_below=weak_below, strong_from=strong_from)["per_root"]
+    tiers = [f"{strong_from:g}+", f"5 to <{strong_from:g}", "<5", "unknown"]
+
+    def summarize_group(subset: list[dict[str, Any]]) -> dict[str, Any]:
+        with_deps = [r for r in subset if r["dependencies"] > 0]
+        inheriting = [r for r in with_deps if r["weak_direct"] + r["weak_transitive"] > 0]
+        dep_counts = [r["dependencies"] for r in subset]
+        shares = [r["weak_share_of_known"] for r in with_deps if r["weak_share_of_known"] is not None]
+        total_deps = sum(dep_counts)
+        total_known = sum(r["dependencies"] - r["unknown"] for r in subset)
+        total_weak = sum(r["weak_direct"] + r["weak_transitive"] for r in subset)
+        return {
+            "roots": len(subset),
+            "roots_with_dependencies": len(with_deps),
+            "inherit_weak": len(inheriting),
+            "inherit_weak_share": round(len(inheriting) / len(with_deps), 4) if with_deps else None,
+            "median_deps": statistics.median(dep_counts) if dep_counts else None,
+            "total_deps": total_deps,
+            "total_known_deps": total_known,
+            "total_weak_deps": total_weak,
+            "per_dep_weak_rate": round(total_weak / total_known, 4) if total_known else None,
+            "median_weak_share_of_known": round(statistics.median(shares), 4) if shares else None,
+        }
+
+    by_tier = [{"tier": t, **summarize_group([r for r in per_root if _tier_of(r["root_score"], strong_from) == t])} for t in tiers]
+
+    buckets = [
+        (f"<={size_cutoff} deps", lambda r: r["dependencies"] <= size_cutoff),
+        (f">{size_cutoff} deps", lambda r: r["dependencies"] > size_cutoff),
+    ]
+    by_tree_size: list[dict[str, Any]] = []
+    for bucket_label, pred in buckets:
+        for t in tiers:
+            subset = [r for r in per_root if pred(r) and _tier_of(r["root_score"], strong_from) == t]
+            if subset:
+                by_tree_size.append({"bucket": bucket_label, "tier": t, **summarize_group(subset)})
+
+    return {
+        "size_cutoff": size_cutoff,
+        "by_tier": by_tier,
+        "by_tree_size": by_tree_size,
+    }
+
+
 # --------------------------------------------------------------------------- Q3
 
 
@@ -386,6 +447,7 @@ def analyze(snapshot: dict[str, Any], weak_below: float = WEAK_BELOW, strong_fro
         "q3_shared_weak": shared_weak_dependencies(snapshot, weak_below),
         "depth_breakdown": depth_breakdown(snapshot, weak_below),
         "threshold_sensitivity": threshold_sensitivity(snapshot, strong_from=strong_from),
+        "baseline_comparison": baseline_and_tree_size(snapshot, weak_below=weak_below, strong_from=strong_from),
     }
     osv_status = snapshot.get("meta", {}).get("osv_status")
     if osv_status != "ok":

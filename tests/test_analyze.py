@@ -161,3 +161,29 @@ def test_osv_status_visibility_in_analyze_and_report(snapshot):
     assert missing_res["osv_status"] == "missing"
     assert "osv_status=missing" in missing_res["osv_warning"]
     assert "> **Warning:**" in report.render(missing_res)
+
+
+def test_baseline_and_tree_size_compares_tiers_and_per_dep_rates(snapshot):
+    from bear_pilot import report
+
+    res = an.analyze(snapshot)
+    baseline = res["baseline_comparison"]
+    by_tier = {r["tier"]: r for r in baseline["by_tier"]}
+
+    # Snapshot fixture roots: pypi:a (8.0, 4 deps), npm:n (9.0, 1 dep) -> 7+; pypi:z (4.0, 1 dep) -> <5.
+    assert by_tier["7+"]["roots"] == 2
+    assert by_tier["7+"]["inherit_weak"] == 2
+    assert by_tier["7+"]["median_deps"] == 2.5
+    assert by_tier["7+"]["per_dep_weak_rate"] == round(3 / 4, 4)
+    assert by_tier["5 to <7"]["roots"] == 0
+    assert by_tier["<5"]["roots"] == 1
+    assert by_tier["<5"]["inherit_weak"] == 1
+    assert by_tier["<5"]["per_dep_weak_rate"] == 1.0
+
+    # All fixture roots have <= 15 deps.
+    assert len(baseline["by_tree_size"]) == 2
+    assert all(r["bucket"] == "<=15 deps" for r in baseline["by_tree_size"])
+
+    rendered = report.render(res)
+    assert "## Baseline & tree-size comparison (WG BEAR #69)" in rendered
+    assert "By tree size (`<=15` vs `>15` deps):" in rendered

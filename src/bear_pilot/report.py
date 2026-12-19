@@ -190,4 +190,49 @@ def render(results: dict[str, Any]) -> str:
                     eco_rows,
                 )
             )
+
+    baseline = results.get("baseline_comparison")
+    if baseline and baseline.get("by_tier"):
+        cutoff = baseline["size_cutoff"]
+        out += [
+            "",
+            "## Baseline & tree-size comparison (WG BEAR #69)",
+            "",
+            "Root Scorecard tiers side by side (16-root exploratory sample; deep splits are small-n):",
+            "",
+        ]
+        out.append(
+            _table(
+                ["root tier", "roots", "inherit >=1 weak", "median deps", "weak / scored deps", "median root weak share"],
+                [
+                    [
+                        r["tier"],
+                        r["roots"],
+                        f"{r['inherit_weak']}/{r['roots_with_dependencies']} ({_pct(r['inherit_weak_share'])})" if r["roots_with_dependencies"] else "0/0",
+                        "n/a" if r["median_deps"] is None else r["median_deps"],
+                        f"{r['total_weak_deps']}/{r['total_known_deps']} ({_pct(r['per_dep_weak_rate'])})" if r["total_known_deps"] else "0/0",
+                        _pct(r["median_weak_share_of_known"]),
+                    ]
+                    for r in baseline["by_tier"]
+                ],
+            )
+        )
+        if baseline.get("by_tree_size"):
+            out += ["", f"By tree size (`<={cutoff}` vs `>{cutoff}` deps):", ""]
+            out.append(
+                _table(
+                    ["tree size", "root tier", "roots", "inherit >=1 weak", "median deps", "weak / scored deps"],
+                    [
+                        [
+                            r["bucket"],
+                            r["tier"],
+                            r["roots"],
+                            f"{r['inherit_weak']}/{r['roots_with_dependencies']}",
+                            "n/a" if r["median_deps"] is None else r["median_deps"],
+                            f"{r['total_weak_deps']}/{r['total_known_deps']} ({_pct(r['per_dep_weak_rate'])})" if r["total_known_deps"] else "0/0",
+                        ]
+                        for r in baseline["by_tree_size"]
+                    ],
+                )
+            )
     return "\n".join(out) + "\n"
