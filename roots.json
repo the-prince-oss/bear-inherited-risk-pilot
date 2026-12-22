@@ -1,6 +1,6 @@
 {
-  "pypi": ["requests", "flask", "django", "fastapi", "pandas", "sqlalchemy", "celery", "boto3"],
-  "npm": ["express", "webpack", "eslint", "jest", "axios", "mocha", "next", "vite"],
+  "pypi": ["requests", "flask", "django", "fastapi", "pandas", "sqlalchemy", "celery", "boto3", "bottle"],
+  "npm": ["express", "webpack", "eslint", "jest", "axios", "mocha", "next", "vite", "dotenv", "chalk", "debug", "uuid"],
   "go": [
     "github.com/spf13/cobra",
     "github.com/gin-gonic/gin",
